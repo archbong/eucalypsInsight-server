@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const org_middleware_1 = require("@shared/middleware/org.middleware");
+const invoice_controller_1 = require("../invoice.controller");
+const router = (0, express_1.Router)();
+router.get("/:slug", org_middleware_1.loadOrg, invoice_controller_1.invoiceController.getInvoices);
+router.get("/:slug/:invoiceId", org_middleware_1.loadOrg, invoice_controller_1.invoiceController.getInvoice);
+router.get("/:slug/stats", org_middleware_1.loadOrg, invoice_controller_1.invoiceController.getInvoiceStats);
+exports.default = router;

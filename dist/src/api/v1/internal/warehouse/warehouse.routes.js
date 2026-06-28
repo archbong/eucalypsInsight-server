@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const authenticate_1 = require("@shared/middleware/authenticate");
+const org_middleware_1 = require("@shared/middleware/org.middleware");
+const features_middleware_1 = require("@v1/internal/feature-gates/features.middleware");
+const warehouse_controller_1 = require("./warehouse.controller");
+const router = (0, express_1.Router)();
+router.use(authenticate_1.authenticate);
+router.get("/:slug", org_middleware_1.loadOrg, (0, features_middleware_1.requireFeature)("warehouses"), warehouse_controller_1.warehouseController.getWarehouse);
+router.post("/:slug", org_middleware_1.loadOrg, (0, features_middleware_1.requireFeature)("warehouses"), (0, org_middleware_1.requireRole)("OWNER"), warehouse_controller_1.warehouseController.createWarehouse);
+router.put("/:slug/:warehouseId", org_middleware_1.loadOrg, (0, features_middleware_1.requireFeature)("warehouses"), (0, org_middleware_1.requireRole)("OWNER", "ADMIN"), warehouse_controller_1.warehouseController.updateWarehouse);
+router.get("/:slug/stats", org_middleware_1.loadOrg, (0, features_middleware_1.requireFeature)("warehouses"), warehouse_controller_1.warehouseController.getWarehouseStats);
+exports.default = router;

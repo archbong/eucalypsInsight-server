@@ -1,0 +1,16 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const authenticate_1 = require("@shared/middleware/authenticate");
+const org_middleware_1 = require("@shared/middleware/org.middleware");
+const features_middleware_1 = require("@v1/internal/feature-gates/features.middleware");
+const inventory_controller_1 = require("../inventory.controller");
+const router = (0, express_1.Router)();
+router.use(authenticate_1.authenticate);
+router.get("/:slug", org_middleware_1.loadOrg, (0, features_middleware_1.requireFeature)("inventory"), inventory_controller_1.inventoryController.getInventory);
+router.post("/:slug/movement", org_middleware_1.loadOrg, (0, features_middleware_1.requireFeature)("inventory"), (0, org_middleware_1.requireRole)("OWNER", "ADMIN"), inventory_controller_1.inventoryController.recordMovement);
+router.post("/:slug/transfer", org_middleware_1.loadOrg, (0, features_middleware_1.requireFeature)("inventory"), (0, org_middleware_1.requireRole)("OWNER", "ADMIN"), inventory_controller_1.inventoryController.createStockTransfer);
+router.patch("/:slug/transfer/:transferId", org_middleware_1.loadOrg, (0, features_middleware_1.requireFeature)("inventory"), (0, org_middleware_1.requireRole)("OWNER", "ADMIN"), inventory_controller_1.inventoryController.completeStockTransfer);
+router.post("/:slug/purchase-orders", org_middleware_1.loadOrg, (0, features_middleware_1.requireFeature)("inventory"), (0, org_middleware_1.requireRole)("OWNER", "ADMIN"), inventory_controller_1.inventoryController.createPurchaseOrder);
+router.patch("/:slug/purchase-orders/:poId", org_middleware_1.loadOrg, (0, features_middleware_1.requireFeature)("inventory"), (0, org_middleware_1.requireRole)("OWNER", "ADMIN"), inventory_controller_1.inventoryController.receivePurchaseOrder);
+exports.default = router;

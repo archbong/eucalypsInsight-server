@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "data": {
+    "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJjbXAwMzZqYW4wMDAzaXd1dDJkNnBzYTNiIiwiZW1haWwiOiJvd25lckBhY21lYml6LmNvbSIsImlhdCI6MTc3ODQzNzUwMSwiZXhwIjoxNzc4NDM4NDAxfQ.icmvXHIF9C00KHPxEF8QdV0gsIyueR90eDLriyaVPEI",
+    "refreshToken": "4bce78ee4e48fbd38b8383d744259797ecd000125f46064a792f9e4c9216c4e634af6a93734a6d569ddd64a3f5c04d16c7ddffc4315af42207d3714db7b86220",
+    "user": {
+      "id": "cmp036jan0003iwut2d6psa3b",
+      "email": "owner@acmebiz.com",
+      "firstName": "Chukwuemeka",
+      "lastName": "Okafor"
+    }
+  },
+  "error": null
+}

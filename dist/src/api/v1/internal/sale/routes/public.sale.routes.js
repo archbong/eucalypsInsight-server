@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const authenticate_1 = require("@shared/middleware/authenticate");
+const org_middleware_1 = require("@shared/middleware/org.middleware");
+const sale_controller_1 = require("../sale.controller");
+const router = (0, express_1.Router)();
+router.use(authenticate_1.authenticate);
+router.get("/:slug/:saleId", org_middleware_1.loadOrg, sale_controller_1.saleController.getSale);
+exports.default = router;

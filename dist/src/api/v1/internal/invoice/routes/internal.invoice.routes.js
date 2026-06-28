@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const authenticate_1 = require("@shared/middleware/authenticate");
+const org_middleware_1 = require("@shared/middleware/org.middleware");
+const features_middleware_1 = require("@v1/internal/feature-gates/features.middleware");
+const invoice_controller_1 = require("../invoice.controller");
+const router = (0, express_1.Router)();
+router.use(authenticate_1.authenticate);
+router.patch("/:slug/:invoiceId", org_middleware_1.loadOrg, (0, features_middleware_1.requireFeature)("sales"), (0, org_middleware_1.requireRole)("OWNER", "ADMIN"), invoice_controller_1.invoiceController.updateInvoice);
+exports.default = router;

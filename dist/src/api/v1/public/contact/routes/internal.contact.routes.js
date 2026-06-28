@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const authenticate_1 = require("@shared/middleware/authenticate");
+const org_middleware_1 = require("@shared/middleware/org.middleware");
+const contact_controller_1 = require("../contact.controller");
+const router = (0, express_1.Router)();
+router.use(authenticate_1.authenticate);
+router.post("/org/:slug/contacts", org_middleware_1.loadOrg, contact_controller_1.contactController.createContact);
+router.get("/org/:slug/contacts", org_middleware_1.loadOrg, contact_controller_1.contactController.getContacts);
+router.get("/org/:slug/contacts/:contactId", org_middleware_1.loadOrg, contact_controller_1.contactController.getContact);
+router.delete("/org/:slug/contacts/:contactId", org_middleware_1.loadOrg, (0, org_middleware_1.requireRole)("ADMIN", "OWNER"), contact_controller_1.contactController.deleteContact);
+router.get("/org/:slug/contacts/stats", org_middleware_1.loadOrg, contact_controller_1.contactController.getContactStats);
+exports.default = router;

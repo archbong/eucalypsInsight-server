@@ -1,0 +1,58 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "cmp036jax0006iwutellf9x7x",
+      "name": "Acme Business Ltd",
+      "slug": "acme-business",
+      "logoUrl": null,
+      "createdAt": "2026-05-10T18:08:32.313Z",
+      "updatedAt": "2026-05-10T18:08:32.313Z",
+      "industry": "general",
+      "plan": "starter",
+      "members": [
+        {
+          "role": "OWNER",
+          "userId": "cmp036jan0003iwut2d6psa3b"
+        },
+        {
+          "role": "ADMIN",
+          "userId": "cmp036jaq0004iwutdye69fl9"
+        },
+        {
+          "role": "MEMBER",
+          "userId": "cmp036jat0005iwut6h5nhxxn"
+        }
+      ],
+      "subscription": {
+        "id": "cmp036jbh000aiwut9iaoverl",
+        "status": "ACTIVE",
+        "billingInterval": "MONTHLY",
+        "stripeCustomerId": null,
+        "stripeSubscriptionId": null,
+        "trialEndsAt": null,
+        "currentPeriodStart": "2026-05-10T18:08:32.328Z",
+        "currentPeriodEnd": "2026-06-10T18:08:32.328Z",
+        "cancelAtPeriodEnd": false,
+        "createdAt": "2026-05-10T18:08:32.333Z",
+        "updatedAt": "2026-05-10T18:08:32.333Z",
+        "organizationId": "cmp036jax0006iwutellf9x7x",
+        "planId": "cmp036iwf0001iwutnprq5pey",
+        "plan": {
+          "id": "cmp036iwf0001iwutnprq5pey",
+          "name": "Pro",
+          "description": "For growing businesses that need more power",
+          "monthlyPriceInCents": 1500000,
+          "yearlyPriceInCents": 15000000,
+          "stripePriceIdMonthly": null,
+          "stripePriceIdYearly": null,
+          "maxMembers": 10,
+          "maxProjects": 50,
+          "isActive": true,
+          "createdAt": "2026-05-10T18:08:31.791Z",
+          "updatedAt": "2026-05-10T18:08:31.791Z"
+        }
+      }
+    }
+  ]
+}

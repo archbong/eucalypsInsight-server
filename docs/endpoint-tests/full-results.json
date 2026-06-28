@@ -1,0 +1,3200 @@
+[
+  {
+    "ok": "PASS",
+    "label": "01-login",
+    "method": "POST",
+    "path": "/system/auth/login",
+    "status": 200,
+    "ms": 1009,
+    "response": {
+      "success": true,
+      "data": {
+        "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJjbXAwMzZqYW4wMDAzaXd1dDJkNnBzYTNiIiwiZW1haWwiOiJvd25lckBhY21lYml6LmNvbSIsImlhdCI6MTc3ODQ0MTc1NCwiZXhwIjoxNzc4NDQyNjU0fQ.En4n2YAsVMdz3gQk3GU9M1yQLSW6vWXGJsEjvPB_Sz4",
+        "refreshToken": "9b0500ab211d41080af07149ef03db2fb918836247f54f4a154167eee5f266f557ca56600744aa5828ec8f399ab8d83ef868771ba52d2a3bc9f5f4f4c3a3fbea",
+        "user": {
+          "id": "cmp036jan0003iwut2d6psa3b",
+          "email": "owner@acmebiz.com",
+          "firstName": "Chukwuemeka",
+          "lastName": "Okafor"
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "FAIL",
+    "label": "02-register",
+    "method": "POST",
+    "path": "/system/auth/register",
+    "status": 409,
+    "ms": 39,
+    "response": {
+      "success": false,
+      "data": null,
+      "error": {
+        "code": "CONFLICT",
+        "message": "A user with this email already exists"
+      }
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "03-refresh",
+    "method": "POST",
+    "path": "/system/auth/refresh",
+    "status": 200,
+    "ms": 41,
+    "response": {
+      "success": true,
+      "data": {
+        "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJjbXAwMzZqYW4wMDAzaXd1dDJkNnBzYTNiIiwiZW1haWwiOiJvd25lckBhY21lYml6LmNvbSIsImlhdCI6MTc3ODQ0MTc1NCwiZXhwIjoxNzc4NDQyNjU0fQ.En4n2YAsVMdz3gQk3GU9M1yQLSW6vWXGJsEjvPB_Sz4"
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "04-logout-bad",
+    "method": "POST",
+    "path": "/system/auth/logout",
+    "status": 200,
+    "ms": 21,
+    "response": {
+      "success": true,
+      "data": {
+        "message": "Logged out successfully"
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "05-relogin",
+    "method": "POST",
+    "path": "/system/auth/login",
+    "status": 200,
+    "ms": 736,
+    "response": {
+      "success": true,
+      "data": {
+        "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJjbXAwMzZqYW4wMDAzaXd1dDJkNnBzYTNiIiwiZW1haWwiOiJvd25lckBhY21lYml6LmNvbSIsImlhdCI6MTc3ODQ0MTc1NSwiZXhwIjoxNzc4NDQyNjU1fQ.1lewaE9ysqCp-dNLNmvYnOH_nOoI9ePXs5UKnyfCloc",
+        "refreshToken": "e5fcbe0ff510943197b95fa2282bbd3d6e0ae7342a2d8443ced1fc133975bdca2cdb55dc2b8ce54fb25f5ce22491d091c375525ab7e1d180f5a17281f9c4421e",
+        "user": {
+          "id": "cmp036jan0003iwut2d6psa3b",
+          "email": "owner@acmebiz.com",
+          "firstName": "Chukwuemeka",
+          "lastName": "Okafor"
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "06-orgs-list",
+    "method": "GET",
+    "path": "/system/orgs",
+    "status": 200,
+    "ms": 108,
+    "response": {
+      "success": true,
+      "data": [
+        {
+          "id": "cmp036jax0006iwutellf9x7x",
+          "name": "Acme Business Ltd",
+          "slug": "acme-business",
+          "logoUrl": null,
+          "createdAt": "2026-05-10T18:08:32.313Z",
+          "updatedAt": "2026-05-10T18:08:32.313Z",
+          "industry": "general",
+          "plan": "starter",
+          "members": [
+            {
+              "role": "OWNER",
+              "userId": "cmp036jan0003iwut2d6psa3b"
+            },
+            {
+              "role": "ADMIN",
+              "userId": "cmp036jaq0004iwutdye69fl9"
+            },
+            {
+              "role": "MEMBER",
+              "userId": "cmp036jat0005iwut6h5nhxxn"
+            }
+          ],
+          "subscription": {
+            "id": "cmp036jbh000aiwut9iaoverl",
+            "status": "ACTIVE",
+            "billingInterval": "MONTHLY",
+            "stripeCustomerId": null,
+            "stripeSubscriptionId": null,
+            "trialEndsAt": null,
+            "currentPeriodStart": "2026-05-10T18:08:32.328Z",
+            "currentPeriodEnd": "2026-06-10T18:08:32.328Z",
+            "cancelAtPeriodEnd": false,
+            "createdAt": "2026-05-10T18:08:32.333Z",
+            "updatedAt": "2026-05-10T18:08:32.333Z",
+            "organizationId": "cmp036jax0006iwutellf9x7x",
+            "planId": "cmp036iwf0001iwutnprq5pey",
+            "plan": {
+              "id": "cmp036iwf0001iwutnprq5pey",
+              "name": "Pro",
+              "description": "For growing businesses that need more power",
+              "monthlyPriceInCents": 1500000,
+              "yearlyPriceInCents": 15000000,
+              "stripePriceIdMonthly": null,
+              "stripePriceIdYearly": null,
+              "maxMembers": 10,
+              "maxProjects": 50,
+              "isActive": true,
+              "createdAt": "2026-05-10T18:08:31.791Z",
+              "updatedAt": "2026-05-10T18:08:31.791Z"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "07-org-detail",
+    "method": "GET",
+    "path": "/system/orgs/acme-business",
+    "status": 200,
+    "ms": 32,
+    "response": {
+      "success": true,
+      "data": {
+        "id": "cmp036jax0006iwutellf9x7x",
+        "name": "Acme Business Ltd",
+        "slug": "acme-business",
+        "logoUrl": null,
+        "createdAt": "2026-05-10T18:08:32.313Z",
+        "updatedAt": "2026-05-10T18:08:32.313Z",
+        "industry": "general",
+        "plan": "starter",
+        "members": [
+          {
+            "id": "cmp036jb80007iwutp04bqqwg",
+            "role": "OWNER",
+            "joinedAt": "2026-05-10T18:08:32.324Z",
+            "organizationId": "cmp036jax0006iwutellf9x7x",
+            "userId": "cmp036jan0003iwut2d6psa3b",
+            "user": {
+              "id": "cmp036jan0003iwut2d6psa3b",
+              "email": "owner@acmebiz.com",
+              "firstName": "Chukwuemeka",
+              "lastName": "Okafor",
+              "avatarUrl": null
+            }
+          },
+          {
+            "id": "cmp036jb90008iwutgeztgjwm",
+            "role": "ADMIN",
+            "joinedAt": "2026-05-10T18:08:32.324Z",
+            "organizationId": "cmp036jax0006iwutellf9x7x",
+            "userId": "cmp036jaq0004iwutdye69fl9",
+            "user": {
+              "id": "cmp036jaq0004iwutdye69fl9",
+              "email": "admin@acmebiz.com",
+              "firstName": "Amara",
+              "lastName": "Nwosu",
+              "avatarUrl": null
+            }
+          },
+          {
+            "id": "cmp036jb90009iwutjdi061jx",
+            "role": "MEMBER",
+            "joinedAt": "2026-05-10T18:08:32.324Z",
+            "organizationId": "cmp036jax0006iwutellf9x7x",
+            "userId": "cmp036jat0005iwut6h5nhxxn",
+            "user": {
+              "id": "cmp036jat0005iwut6h5nhxxn",
+              "email": "member@acmebiz.com",
+              "firstName": "Biodun",
+              "lastName": "Adeleke",
+              "avatarUrl": null
+            }
+          }
+        ],
+        "subscription": {
+          "id": "cmp036jbh000aiwut9iaoverl",
+          "status": "ACTIVE",
+          "billingInterval": "MONTHLY",
+          "stripeCustomerId": null,
+          "stripeSubscriptionId": null,
+          "trialEndsAt": null,
+          "currentPeriodStart": "2026-05-10T18:08:32.328Z",
+          "currentPeriodEnd": "2026-06-10T18:08:32.328Z",
+          "cancelAtPeriodEnd": false,
+          "createdAt": "2026-05-10T18:08:32.333Z",
+          "updatedAt": "2026-05-10T18:08:32.333Z",
+          "organizationId": "cmp036jax0006iwutellf9x7x",
+          "planId": "cmp036iwf0001iwutnprq5pey",
+          "plan": {
+            "id": "cmp036iwf0001iwutnprq5pey",
+            "name": "Pro",
+            "description": "For growing businesses that need more power",
+            "monthlyPriceInCents": 1500000,
+            "yearlyPriceInCents": 15000000,
+            "stripePriceIdMonthly": null,
+            "stripePriceIdYearly": null,
+            "maxMembers": 10,
+            "maxProjects": 50,
+            "isActive": true,
+            "createdAt": "2026-05-10T18:08:31.791Z",
+            "updatedAt": "2026-05-10T18:08:31.791Z"
+          }
+        }
+      }
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "08-org-members",
+    "method": "GET",
+    "path": "/system/orgs/acme-business/members",
+    "status": 200,
+    "ms": 23,
+    "response": {
+      "success": true,
+      "data": [
+        {
+          "id": "cmp036jb80007iwutp04bqqwg",
+          "userId": "cmp036jan0003iwut2d6psa3b",
+          "name": "Chukwuemeka Okafor",
+          "email": "owner@acmebiz.com",
+          "role": "OWNER",
+          "avatar": null,
+          "status": "active",
+          "joinedAt": "2026-05-10T18:08:32.324Z"
+        },
+        {
+          "id": "cmp036jb90008iwutgeztgjwm",
+          "userId": "cmp036jaq0004iwutdye69fl9",
+          "name": "Amara Nwosu",
+          "email": "admin@acmebiz.com",
+          "role": "ADMIN",
+          "avatar": null,
+          "status": "active",
+          "joinedAt": "2026-05-10T18:08:32.324Z"
+        },
+        {
+          "id": "cmp036jb90009iwutjdi061jx",
+          "userId": "cmp036jat0005iwut6h5nhxxn",
+          "name": "Biodun Adeleke",
+          "email": "member@acmebiz.com",
+          "role": "MEMBER",
+          "avatar": null,
+          "status": "active",
+          "joinedAt": "2026-05-10T18:08:32.324Z"
+        }
+      ]
+    }
+  },
+  {
+    "ok": "PERM",
+    "label": "09-org-invitations",
+    "method": "GET",
+    "path": "/system/orgs/acme-business/invitations",
+    "status": 403,
+    "ms": 11,
+    "response": {
+      "success": false,
+      "message": "Insufficient permissions"
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "10-products-list",
+    "method": "GET",
+    "path": "/internal/products/acme-business",
+    "status": 200,
+    "ms": 147,
+    "response": {
+      "success": true,
+      "data": {
+        "products": [
+          {
+            "id": "cmp036jev000oiwutzeqf3iyo",
+            "name": "HP LaserJet Printer",
+            "description": "Wireless laser printer for office use",
+            "sku": "HP-LASERJET-PRO",
+            "barcode": null,
+            "unit": "piece",
+            "costPrice": 75000,
+            "sellingPrice": 95000,
+            "taxRate": null,
+            "isActive": true,
+            "createdAt": "2026-05-10T18:08:32.455Z",
+            "updatedAt": "2026-05-10T18:08:32.455Z",
+            "organizationId": "cmp036jax0006iwutellf9x7x",
+            "categoryId": "cmp036jc0000fiwut353q5gc2",
+            "supplierId": "cmp036jc4000giwut6inatpuk",
+            "category": {
+              "id": "cmp036jc0000fiwut353q5gc2",
+              "name": "Office Supplies",
+              "description": "Office stationery and supplies",
+              "parentId": null,
+              "createdAt": "2026-05-10T18:08:32.352Z",
+              "updatedAt": "2026-05-10T18:08:32.352Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x"
+            },
+            "supplier": {
+              "id": "cmp036jc4000giwut6inatpuk",
+              "name": "TechZone Distributors",
+              "email": "sales@techzone.ng",
+              "phone": "+2348098765432",
+              "address": "45 Computer Village",
+              "city": "Lagos",
+              "state": "Lagos State",
+              "contactName": "Emeka Obi",
+              "notes": "Best prices on bulk electronics",
+              "isActive": true,
+              "createdAt": "2026-05-10T18:08:32.356Z",
+              "updatedAt": "2026-05-10T18:08:32.356Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x"
+            },
+            "variants": [],
+            "media": [],
+            "inventory": [
+              {
+                "quantity": 8,
+                "lowStockAlert": 3
+              }
+            ]
+          },
+          {
+            "id": "cmp036jer000niwut3jcq9ugt",
+            "name": "Basmati Rice 5kg",
+            "description": "Premium long grain basmati rice",
+            "sku": "RICE-BAS-5KG",
+            "barcode": null,
+            "unit": "bag",
+            "costPrice": 4500,
+            "sellingPrice": 6500,
+            "taxRate": null,
+            "isActive": true,
+            "createdAt": "2026-05-10T18:08:32.451Z",
+            "updatedAt": "2026-05-10T18:08:32.451Z",
+            "organizationId": "cmp036jax0006iwutellf9x7x",
+            "categoryId": "cmp036jbx000eiwutky6ggcmp",
+            "supplierId": "cmp036jcb000hiwutqst9fmz1",
+            "category": {
+              "id": "cmp036jbx000eiwutky6ggcmp",
+              "name": "Food & Beverages",
+              "description": "Food and drink products",
+              "parentId": null,
+              "createdAt": "2026-05-10T18:08:32.349Z",
+              "updatedAt": "2026-05-10T18:08:32.349Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x"
+            },
+            "supplier": {
+              "id": "cmp036jcb000hiwutqst9fmz1",
+              "name": "FreshFarm Supplies",
+              "email": "orders@freshfarm.ng",
+              "phone": "+2348076543210",
+              "address": "8 Market Road",
+              "city": "Ibadan",
+              "state": "Oyo State",
+              "contactName": "Funke Adeyemi",
+              "notes": null,
+              "isActive": true,
+              "createdAt": "2026-05-10T18:08:32.363Z",
+              "updatedAt": "2026-05-10T18:08:32.363Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x"
+            },
+            "variants": [],
+            "media": [],
+            "inventory": [
+              {
+                "quantity": 97,
+                "lowStockAlert": 20
+              }
+            ]
+          },
+          {
+            "id": "cmp036jen000miwutjqd53vxc",
+            "name": "USB-C Charging Cable",
+            "description": "Fast charging USB-C cable, 2 meters",
+            "sku": "USB-C-2M",
+            "barcode": null,
+            "unit": "piece",
+            "costPrice": 1500,
+            "sellingPrice": 3000,
+            "taxRate": null,
+            "isActive": true,
+            "createdAt": "2026-05-10T18:08:32.447Z",
+            "updatedAt": "2026-05-10T18:08:32.447Z",
+            "organizationId": "cmp036jax0006iwutellf9x7x",
+            "categoryId": "cmp036jbv000diwuti55s1oob",
+            "supplierId": "cmp036jc4000giwut6inatpuk",
+            "category": {
+              "id": "cmp036jbv000diwuti55s1oob",
+              "name": "Accessories",
+              "description": "Device accessories",
+              "parentId": "cmp036jbr000ciwutwsld0u70",
+              "createdAt": "2026-05-10T18:08:32.347Z",
+              "updatedAt": "2026-05-10T18:08:32.347Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x"
+            },
+            "supplier": {
+              "id": "cmp036jc4000giwut6inatpuk",
+              "name": "TechZone Distributors",
+              "email": "sales@techzone.ng",
+              "phone": "+2348098765432",
+              "address": "45 Computer Village",
+              "city": "Lagos",
+              "state": "Lagos State",
+              "contactName": "Emeka Obi",
+              "notes": "Best prices on bulk electronics",
+              "isActive": true,
+              "createdAt": "2026-05-10T18:08:32.356Z",
+              "updatedAt": "2026-05-10T18:08:32.356Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x"
+            },
+            "variants": [],
+            "media": [],
+            "inventory": [
+              {
+                "quantity": 198,
+                "lowStockAlert": 30
+              }
+            ]
+          },
+          {
+            "id": "cmp036je9000jiwutsmgua0zm",
+            "name": "Samsung Galaxy A54",
+            "description": "Samsung smartphone with 6GB RAM, 128GB storage",
+            "sku": "SAM-A54-128",
+            "barcode": "1234567890124",
+            "unit": "piece",
+            "costPrice": 180000,
+            "sellingPrice": 230000,
+            "taxRate": null,
+            "isActive": true,
+            "createdAt": "2026-05-10T18:08:32.432Z",
+            "updatedAt": "2026-05-10T18:08:32.432Z",
+            "organizationId": "cmp036jax0006iwutellf9x7x",
+            "categoryId": "cmp036jbr000ciwutwsld0u70",
+            "supplierId": "cmp036jc4000giwut6inatpuk",
+            "category": {
+              "id": "cmp036jbr000ciwutwsld0u70",
+              "name": "Electronics",
+              "description": "Electronic devices and accessories",
+              "parentId": null,
+              "createdAt": "2026-05-10T18:08:32.343Z",
+              "updatedAt": "2026-05-10T18:08:32.343Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x"
+            },
+            "supplier": {
+              "id": "cmp036jc4000giwut6inatpuk",
+              "name": "TechZone Distributors",
+              "email": "sales@techzone.ng",
+              "phone": "+2348098765432",
+              "address": "45 Computer Village",
+              "city": "Lagos",
+              "state": "Lagos State",
+              "contactName": "Emeka Obi",
+              "notes": "Best prices on bulk electronics",
+              "isActive": true,
+              "createdAt": "2026-05-10T18:08:32.356Z",
+              "updatedAt": "2026-05-10T18:08:32.356Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x"
+            },
+            "variants": [
+              {
+                "id": "cmp036jec000kiwut9te2yuk3",
+                "name": "Black / 128GB",
+                "sku": "SAM-A54-128-BLK",
+                "barcode": null,
+                "costPrice": 180000,
+                "sellingPrice": 230000,
+                "attributes": {
+                  "color": "Black",
+                  "storage": "128GB"
+                },
+                "isActive": true,
+                "createdAt": "2026-05-10T18:08:32.432Z",
+                "updatedAt": "2026-05-10T18:08:32.432Z",
+                "productId": "cmp036je9000jiwutsmgua0zm"
+              },
+              {
+                "id": "cmp036jec000liwut6wuixnww",
+                "name": "White / 128GB",
+                "sku": "SAM-A54-128-WHT",
+                "barcode": null,
+                "costPrice": 180000,
+                "sellingPrice": 235000,
+                "attributes": {
+                  "color": "White",
+                  "storage": "128GB"
+                },
+                "isActive": true,
+                "createdAt": "2026-05-10T18:08:32.432Z",
+                "updatedAt": "2026-05-10T18:08:32.432Z",
+                "productId": "cmp036je9000jiwutsmgua0zm"
+              }
+            ],
+            "media": [],
+            "inventory": [
+              {
+                "quantity": 30,
+                "lowStockAlert": 10
+              },
+              {
+                "quantity": 49,
+                "lowStockAlert": 10
+              }
+            ]
+          },
+          {
+            "id": "cmp036jch000iiwutqjlt9jii",
+            "name": "HP Laptop 15-inch",
+            "description": "HP laptop with Intel Core i5, 8GB RAM, 512GB SSD",
+            "sku": "HP-LAPTOP-15",
+            "barcode": "1234567890123",
+            "unit": "piece",
+            "costPrice": 350000,
+            "sellingPrice": 450000,
+            "taxRate": null,
+            "isActive": true,
+            "createdAt": "2026-05-10T18:08:32.369Z",
+            "updatedAt": "2026-05-10T18:08:32.369Z",
+            "organizationId": "cmp036jax0006iwutellf9x7x",
+            "categoryId": "cmp036jbr000ciwutwsld0u70",
+            "supplierId": "cmp036jc4000giwut6inatpuk",
+            "category": {
+              "id": "cmp036jbr000ciwutwsld0u70",
+              "name": "Electronics",
+              "description": "Electronic devices and accessories",
+              "parentId": null,
+              "createdAt": "2026-05-10T18:08:32.343Z",
+              "updatedAt": "2026-05-10T18:08:32.343Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x"
+            },
+            "supplier": {
+              "id": "cmp036jc4000giwut6inatpuk",
+              "name": "TechZone Distributors",
+              "email": "sales@techzone.ng",
+              "phone": "+2348098765432",
+              "address": "45 Computer Village",
+              "city": "Lagos",
+              "state": "Lagos State",
+              "contactName": "Emeka Obi",
+              "notes": "Best prices on bulk electronics",
+              "isActive": true,
+              "createdAt": "2026-05-10T18:08:32.356Z",
+              "updatedAt": "2026-05-10T18:08:32.356Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x"
+            },
+            "variants": [],
+            "media": [],
+            "inventory": [
+              {
+                "quantity": 24,
+                "lowStockAlert": 5
+              }
+            ]
+          }
+        ],
+        "pagination": {
+          "total": 5,
+          "page": 1,
+          "limit": 20,
+          "totalPages": 1
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "11-products-categories",
+    "method": "GET",
+    "path": "/internal/products/acme-business/categories",
+    "status": 200,
+    "ms": 21,
+    "response": {
+      "success": true,
+      "data": [
+        {
+          "id": "cmp036jbr000ciwutwsld0u70",
+          "name": "Electronics",
+          "description": "Electronic devices and accessories",
+          "parentId": null,
+          "createdAt": "2026-05-10T18:08:32.343Z",
+          "updatedAt": "2026-05-10T18:08:32.343Z",
+          "organizationId": "cmp036jax0006iwutellf9x7x",
+          "children": [
+            {
+              "id": "cmp036jbv000diwuti55s1oob",
+              "name": "Accessories",
+              "description": "Device accessories",
+              "parentId": "cmp036jbr000ciwutwsld0u70",
+              "createdAt": "2026-05-10T18:08:32.347Z",
+              "updatedAt": "2026-05-10T18:08:32.347Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x"
+            }
+          ],
+          "products": [
+            {
+              "id": "cmp036jch000iiwutqjlt9jii"
+            },
+            {
+              "id": "cmp036je9000jiwutsmgua0zm"
+            }
+          ]
+        },
+        {
+          "id": "cmp036jbx000eiwutky6ggcmp",
+          "name": "Food & Beverages",
+          "description": "Food and drink products",
+          "parentId": null,
+          "createdAt": "2026-05-10T18:08:32.349Z",
+          "updatedAt": "2026-05-10T18:08:32.349Z",
+          "organizationId": "cmp036jax0006iwutellf9x7x",
+          "children": [],
+          "products": [
+            {
+              "id": "cmp036jer000niwut3jcq9ugt"
+            }
+          ]
+        },
+        {
+          "id": "cmp036jc0000fiwut353q5gc2",
+          "name": "Office Supplies",
+          "description": "Office stationery and supplies",
+          "parentId": null,
+          "createdAt": "2026-05-10T18:08:32.352Z",
+          "updatedAt": "2026-05-10T18:08:32.352Z",
+          "organizationId": "cmp036jax0006iwutellf9x7x",
+          "children": [],
+          "products": [
+            {
+              "id": "cmp036jev000oiwutzeqf3iyo"
+            }
+          ]
+        }
+      ],
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "12-products-suppliers",
+    "method": "GET",
+    "path": "/internal/products/acme-business/suppliers",
+    "status": 200,
+    "ms": 26,
+    "response": {
+      "success": true,
+      "data": [
+        {
+          "id": "cmp036jcb000hiwutqst9fmz1",
+          "name": "FreshFarm Supplies",
+          "email": "orders@freshfarm.ng",
+          "phone": "+2348076543210",
+          "address": "8 Market Road",
+          "city": "Ibadan",
+          "state": "Oyo State",
+          "contactName": "Funke Adeyemi",
+          "notes": null,
+          "isActive": true,
+          "createdAt": "2026-05-10T18:08:32.363Z",
+          "updatedAt": "2026-05-10T18:08:32.363Z",
+          "organizationId": "cmp036jax0006iwutellf9x7x",
+          "products": [
+            {
+              "id": "cmp036jer000niwut3jcq9ugt"
+            }
+          ],
+          "purchaseOrders": []
+        },
+        {
+          "id": "cmp036jc4000giwut6inatpuk",
+          "name": "TechZone Distributors",
+          "email": "sales@techzone.ng",
+          "phone": "+2348098765432",
+          "address": "45 Computer Village",
+          "city": "Lagos",
+          "state": "Lagos State",
+          "contactName": "Emeka Obi",
+          "notes": "Best prices on bulk electronics",
+          "isActive": true,
+          "createdAt": "2026-05-10T18:08:32.356Z",
+          "updatedAt": "2026-05-10T18:08:32.356Z",
+          "organizationId": "cmp036jax0006iwutellf9x7x",
+          "products": [
+            {
+              "id": "cmp036jch000iiwutqjlt9jii"
+            },
+            {
+              "id": "cmp036je9000jiwutsmgua0zm"
+            },
+            {
+              "id": "cmp036jen000miwutjqd53vxc"
+            },
+            {
+              "id": "cmp036jev000oiwutzeqf3iyo"
+            }
+          ],
+          "purchaseOrders": [
+            {
+              "id": "cmp036jg50011iwut95io1jo7"
+            }
+          ]
+        }
+      ],
+      "error": null
+    }
+  },
+  {
+    "ok": "PERM",
+    "label": "13-products-create",
+    "method": "POST",
+    "path": "/internal/products/acme-business",
+    "status": 403,
+    "ms": 11,
+    "response": {
+      "success": false,
+      "message": "Insufficient permissions"
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "14-customers-list",
+    "method": "GET",
+    "path": "/internal/customers/acme-business",
+    "status": 200,
+    "ms": 40,
+    "response": {
+      "success": true,
+      "data": {
+        "customers": [
+          {
+            "id": "cmp063m3z0004fcut6mla4ht3",
+            "type": "REGISTERED",
+            "firstName": "TestCust",
+            "lastName": null,
+            "email": "testcust@test.com",
+            "phone": null,
+            "address": null,
+            "city": null,
+            "state": null,
+            "notes": null,
+            "company": null,
+            "status": "ACTIVE",
+            "isActive": true,
+            "createdAt": "2026-05-10T19:30:14.831Z",
+            "updatedAt": "2026-05-10T19:30:14.831Z",
+            "organizationId": "cmp036jax0006iwutellf9x7x",
+            "_count": {
+              "sales": 0,
+              "deliveries": 0
+            }
+          },
+          {
+            "id": "cmp05xwyn00089wutxqh60n1f",
+            "type": "REGISTERED",
+            "firstName": "TestCust",
+            "lastName": null,
+            "email": "testcust@test.com",
+            "phone": null,
+            "address": null,
+            "city": null,
+            "state": null,
+            "notes": null,
+            "company": null,
+            "status": "ACTIVE",
+            "isActive": true,
+            "createdAt": "2026-05-10T19:25:48.959Z",
+            "updatedAt": "2026-05-10T19:25:48.959Z",
+            "organizationId": "cmp036jax0006iwutellf9x7x",
+            "_count": {
+              "sales": 0,
+              "deliveries": 0
+            }
+          },
+          {
+            "id": "cmp036jgi0015iwut4vs3lq50",
+            "type": "WALK_IN",
+            "firstName": "Walk-in",
+            "lastName": "Customer",
+            "email": null,
+            "phone": null,
+            "address": null,
+            "city": null,
+            "state": null,
+            "notes": null,
+            "company": null,
+            "status": "ACTIVE",
+            "isActive": true,
+            "createdAt": "2026-05-10T18:08:32.514Z",
+            "updatedAt": "2026-05-10T18:08:32.514Z",
+            "organizationId": "cmp036jax0006iwutellf9x7x",
+            "_count": {
+              "sales": 1,
+              "deliveries": 0
+            }
+          },
+          {
+            "id": "cmp036jge0014iwutpwb1cr0w",
+            "type": "REGISTERED",
+            "firstName": "Tunde",
+            "lastName": "Bakare",
+            "email": "tunde.bakare@gmail.com",
+            "phone": "+2348055551234",
+            "address": "24 Rumuola Road",
+            "city": "Port Harcourt",
+            "state": "Rivers State",
+            "notes": null,
+            "company": null,
+            "status": "ACTIVE",
+            "isActive": true,
+            "createdAt": "2026-05-10T18:08:32.510Z",
+            "updatedAt": "2026-05-10T18:08:32.510Z",
+            "organizationId": "cmp036jax0006iwutellf9x7x",
+            "_count": {
+              "sales": 2,
+              "deliveries": 1
+            }
+          }
+        ],
+        "pagination": {
+          "total": 4,
+          "page": 1,
+          "limit": 20,
+          "totalPages": 1
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "15-customers-create",
+    "method": "POST",
+    "path": "/internal/customers/acme-business",
+    "status": 201,
+    "ms": 28,
+    "response": {
+      "success": true,
+      "data": {
+        "success": true,
+        "data": {
+          "id": "cmp06ax7h0004mcuttttq55of",
+          "type": "REGISTERED",
+          "firstName": "TestCust",
+          "lastName": null,
+          "email": "testcust@test.com",
+          "phone": null,
+          "address": null,
+          "city": null,
+          "state": null,
+          "notes": null,
+          "company": null,
+          "status": "ACTIVE",
+          "isActive": true,
+          "createdAt": "2026-05-10T19:35:55.805Z",
+          "updatedAt": "2026-05-10T19:35:55.805Z",
+          "organizationId": "cmp036jax0006iwutellf9x7x"
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "16-customers-stats",
+    "method": "GET",
+    "path": "/internal/customers/acme-business/stats",
+    "status": 200,
+    "ms": 182,
+    "response": {
+      "success": true,
+      "data": {
+        "success": true,
+        "data": {
+          "total": 5,
+          "walkIn": 1,
+          "registered": 4,
+          "topCustomers": [
+            {
+              "id": "cmp036jge0014iwutpwb1cr0w",
+              "type": "REGISTERED",
+              "firstName": "Tunde",
+              "lastName": "Bakare",
+              "email": "tunde.bakare@gmail.com",
+              "phone": "+2348055551234",
+              "address": "24 Rumuola Road",
+              "city": "Port Harcourt",
+              "state": "Rivers State",
+              "notes": null,
+              "company": null,
+              "status": "ACTIVE",
+              "isActive": true,
+              "createdAt": "2026-05-10T18:08:32.510Z",
+              "updatedAt": "2026-05-10T18:08:32.510Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x",
+              "sales": [
+                {
+                  "totalAmount": 450000
+                },
+                {
+                  "totalAmount": 230000
+                }
+              ],
+              "_count": {
+                "sales": 2
+              },
+              "totalSpent": 680000
+            },
+            {
+              "id": "cmp036jgi0015iwut4vs3lq50",
+              "type": "WALK_IN",
+              "firstName": "Walk-in",
+              "lastName": "Customer",
+              "email": null,
+              "phone": null,
+              "address": null,
+              "city": null,
+              "state": null,
+              "notes": null,
+              "company": null,
+              "status": "ACTIVE",
+              "isActive": true,
+              "createdAt": "2026-05-10T18:08:32.514Z",
+              "updatedAt": "2026-05-10T18:08:32.514Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x",
+              "sales": [
+                {
+                  "totalAmount": 19500
+                }
+              ],
+              "_count": {
+                "sales": 1
+              },
+              "totalSpent": 19500
+            },
+            {
+              "id": "cmp063m3z0004fcut6mla4ht3",
+              "type": "REGISTERED",
+              "firstName": "TestCust",
+              "lastName": null,
+              "email": "testcust@test.com",
+              "phone": null,
+              "address": null,
+              "city": null,
+              "state": null,
+              "notes": null,
+              "company": null,
+              "status": "ACTIVE",
+              "isActive": true,
+              "createdAt": "2026-05-10T19:30:14.831Z",
+              "updatedAt": "2026-05-10T19:30:14.831Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x",
+              "sales": [],
+              "_count": {
+                "sales": 0
+              },
+              "totalSpent": 0
+            },
+            {
+              "id": "cmp06ax7h0004mcuttttq55of",
+              "type": "REGISTERED",
+              "firstName": "TestCust",
+              "lastName": null,
+              "email": "testcust@test.com",
+              "phone": null,
+              "address": null,
+              "city": null,
+              "state": null,
+              "notes": null,
+              "company": null,
+              "status": "ACTIVE",
+              "isActive": true,
+              "createdAt": "2026-05-10T19:35:55.805Z",
+              "updatedAt": "2026-05-10T19:35:55.805Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x",
+              "sales": [],
+              "_count": {
+                "sales": 0
+              },
+              "totalSpent": 0
+            },
+            {
+              "id": "cmp05xwyn00089wutxqh60n1f",
+              "type": "REGISTERED",
+              "firstName": "TestCust",
+              "lastName": null,
+              "email": "testcust@test.com",
+              "phone": null,
+              "address": null,
+              "city": null,
+              "state": null,
+              "notes": null,
+              "company": null,
+              "status": "ACTIVE",
+              "isActive": true,
+              "createdAt": "2026-05-10T19:25:48.959Z",
+              "updatedAt": "2026-05-10T19:25:48.959Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x",
+              "sales": [],
+              "_count": {
+                "sales": 0
+              },
+              "totalSpent": 0
+            }
+          ]
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "17-sales-list",
+    "method": "GET",
+    "path": "/internal/sales/acme-business",
+    "status": 200,
+    "ms": 44,
+    "response": {
+      "success": true,
+      "data": {
+        "sales": [
+          {
+            "id": "cmp036jig001hiwutf1n1b3pu",
+            "reference": "SALE-SEED-003",
+            "status": "COMPLETED",
+            "paymentMethod": "POS_TERMINAL",
+            "paymentStatus": "PAID",
+            "subTotal": 19500,
+            "discountAmount": 0,
+            "taxAmount": 0,
+            "totalAmount": 19500,
+            "amountPaid": 19500,
+            "balanceDue": 0,
+            "notes": null,
+            "createdAt": "2026-05-10T18:08:32.583Z",
+            "updatedAt": "2026-05-10T18:08:32.583Z",
+            "organizationId": "cmp036jax0006iwutellf9x7x",
+            "customerId": "cmp036jgi0015iwut4vs3lq50",
+            "createdById": "cmp036jat0005iwut6h5nhxxn",
+            "warehouseId": "cmp036jbm000biwut2f488iv7",
+            "customer": {
+              "id": "cmp036jgi0015iwut4vs3lq50",
+              "type": "WALK_IN",
+              "firstName": "Walk-in",
+              "lastName": "Customer",
+              "email": null,
+              "phone": null,
+              "address": null,
+              "city": null,
+              "state": null,
+              "notes": null,
+              "company": null,
+              "status": "ACTIVE",
+              "isActive": true,
+              "createdAt": "2026-05-10T18:08:32.514Z",
+              "updatedAt": "2026-05-10T18:08:32.514Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x"
+            },
+            "invoice": {
+              "id": "cmp036jin001jiwuta3upk7m3",
+              "number": "INV-0003",
+              "status": "PAID",
+              "issueDate": "2026-05-10T18:08:32.590Z",
+              "dueDate": null,
+              "notes": null,
+              "termsAndConditions": null,
+              "createdAt": "2026-05-10T18:08:32.591Z",
+              "updatedAt": "2026-05-10T18:08:32.591Z",
+              "saleId": "cmp036jig001hiwutf1n1b3pu",
+              "organizationId": "cmp036jax0006iwutellf9x7x"
+            },
+            "delivery": null,
+            "_count": {
+              "items": 1
+            }
+          },
+          {
+            "id": "cmp036jhk001ciwutydfaq49e",
+            "reference": "SALE-SEED-002",
+            "status": "PENDING",
+            "paymentMethod": "BANK_TRANSFER",
+            "paymentStatus": "PARTIAL",
+            "subTotal": 230000,
+            "discountAmount": 0,
+            "taxAmount": 0,
+            "totalAmount": 230000,
+            "amountPaid": 100000,
+            "balanceDue": 130000,
+            "notes": null,
+            "createdAt": "2026-05-10T18:08:32.551Z",
+            "updatedAt": "2026-05-10T18:08:32.551Z",
+            "organizationId": "cmp036jax0006iwutellf9x7x",
+            "customerId": "cmp036jge0014iwutpwb1cr0w",
+            "createdById": "cmp036jat0005iwut6h5nhxxn",
+            "warehouseId": "cmp036jbm000biwut2f488iv7",
+            "customer": {
+              "id": "cmp036jge0014iwutpwb1cr0w",
+              "type": "REGISTERED",
+              "firstName": "Tunde",
+              "lastName": "Bakare",
+              "email": "tunde.bakare@gmail.com",
+              "phone": "+2348055551234",
+              "address": "24 Rumuola Road",
+              "city": "Port Harcourt",
+              "state": "Rivers State",
+              "notes": null,
+              "company": null,
+              "status": "ACTIVE",
+              "isActive": true,
+              "createdAt": "2026-05-10T18:08:32.510Z",
+              "updatedAt": "2026-05-10T18:08:32.510Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x"
+            },
+            "invoice": {
+              "id": "cmp036jhs001eiwutlt7fzghv",
+              "number": "INV-0002",
+              "status": "ISSUED",
+              "issueDate": "2026-05-10T18:08:32.558Z",
+              "dueDate": "2026-05-17T18:08:32.558Z",
+              "notes": null,
+              "termsAndConditions": null,
+              "createdAt": "2026-05-10T18:08:32.560Z",
+              "updatedAt": "2026-05-10T18:08:32.560Z",
+              "saleId": "cmp036jhk001ciwutydfaq49e",
+              "organizationId": "cmp036jax0006iwutellf9x7x"
+            },
+            "delivery": {
+              "status": "PROCESSING",
+              "trackingNumber": null
+            },
+            "_count": {
+              "items": 1
+            }
+          },
+          {
+            "id": "cmp036jgq0016iwut1b6pg4j9",
+            "reference": "SALE-SEED-001",
+            "status": "COMPLETED",
+            "paymentMethod": "CASH",
+            "paymentStatus": "PAID",
+            "subTotal": 453000,
+            "discountAmount": 3000,
+            "taxAmount": 0,
+            "totalAmount": 450000,
+            "amountPaid": 450000,
+            "balanceDue": 0,
+            "notes": null,
+            "createdAt": "2026-05-10T18:08:32.522Z",
+            "updatedAt": "2026-05-10T18:08:32.522Z",
+            "organizationId": "cmp036jax0006iwutellf9x7x",
+            "customerId": "cmp036jge0014iwutpwb1cr0w",
+            "createdById": "cmp036jat0005iwut6h5nhxxn",
+            "warehouseId": "cmp036jbm000biwut2f488iv7",
+            "customer": {
+              "id": "cmp036jge0014iwutpwb1cr0w",
+              "type": "REGISTERED",
+              "firstName": "Tunde",
+              "lastName": "Bakare",
+              "email": "tunde.bakare@gmail.com",
+              "phone": "+2348055551234",
+              "address": "24 Rumuola Road",
+              "city": "Port Harcourt",
+              "state": "Rivers State",
+              "notes": null,
+              "company": null,
+              "status": "ACTIVE",
+              "isActive": true,
+              "createdAt": "2026-05-10T18:08:32.510Z",
+              "updatedAt": "2026-05-10T18:08:32.510Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x"
+            },
+            "invoice": {
+              "id": "cmp036jgy0019iwutw3afwtbp",
+              "number": "INV-0001",
+              "status": "PAID",
+              "issueDate": "2026-05-10T18:08:32.529Z",
+              "dueDate": null,
+              "notes": null,
+              "termsAndConditions": null,
+              "createdAt": "2026-05-10T18:08:32.530Z",
+              "updatedAt": "2026-05-10T18:08:32.530Z",
+              "saleId": "cmp036jgq0016iwut1b6pg4j9",
+              "organizationId": "cmp036jax0006iwutellf9x7x"
+            },
+            "delivery": null,
+            "_count": {
+              "items": 2
+            }
+          }
+        ],
+        "pagination": {
+          "total": 3,
+          "page": 1,
+          "limit": 20,
+          "totalPages": 1
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "18-sales-stats",
+    "method": "GET",
+    "path": "/internal/sales/acme-business/stats",
+    "status": 200,
+    "ms": 124,
+    "response": {
+      "success": true,
+      "data": {
+        "totalSales": 3,
+        "totalRevenue": 699500,
+        "monthlySales": 3,
+        "monthlyRevenue": 699500,
+        "salesByPaymentMethod": [
+          {
+            "_count": {
+              "id": 1
+            },
+            "_sum": {
+              "totalAmount": 450000
+            },
+            "paymentMethod": "CASH"
+          },
+          {
+            "_count": {
+              "id": 1
+            },
+            "_sum": {
+              "totalAmount": 230000
+            },
+            "paymentMethod": "BANK_TRANSFER"
+          },
+          {
+            "_count": {
+              "id": 1
+            },
+            "_sum": {
+              "totalAmount": 19500
+            },
+            "paymentMethod": "POS_TERMINAL"
+          }
+        ],
+        "salesByStatus": [
+          {
+            "_count": {
+              "id": 1
+            },
+            "status": "PENDING"
+          },
+          {
+            "_count": {
+              "id": 2
+            },
+            "status": "COMPLETED"
+          }
+        ]
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "19-inventory-list",
+    "method": "GET",
+    "path": "/internal/inventory/acme-business",
+    "status": 200,
+    "ms": 54,
+    "response": {
+      "success": true,
+      "data": {
+        "inventory": [
+          {
+            "id": "cmp036jfi000tiwutpsd73xza",
+            "quantity": 97,
+            "reservedQty": 0,
+            "lowStockAlert": 20,
+            "reorderPoint": 30,
+            "createdAt": "2026-05-10T18:08:32.478Z",
+            "updatedAt": "2026-05-10T18:08:32.594Z",
+            "warehouseId": "cmp036jbm000biwut2f488iv7",
+            "productId": "cmp036jer000niwut3jcq9ugt",
+            "variantId": null,
+            "product": {
+              "id": "cmp036jer000niwut3jcq9ugt",
+              "name": "Basmati Rice 5kg",
+              "description": "Premium long grain basmati rice",
+              "sku": "RICE-BAS-5KG",
+              "barcode": null,
+              "unit": "bag",
+              "costPrice": 4500,
+              "sellingPrice": 6500,
+              "taxRate": null,
+              "isActive": true,
+              "createdAt": "2026-05-10T18:08:32.451Z",
+              "updatedAt": "2026-05-10T18:08:32.451Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x",
+              "categoryId": "cmp036jbx000eiwutky6ggcmp",
+              "supplierId": "cmp036jcb000hiwutqst9fmz1",
+              "category": {
+                "id": "cmp036jbx000eiwutky6ggcmp",
+                "name": "Food & Beverages",
+                "description": "Food and drink products",
+                "parentId": null,
+                "createdAt": "2026-05-10T18:08:32.349Z",
+                "updatedAt": "2026-05-10T18:08:32.349Z",
+                "organizationId": "cmp036jax0006iwutellf9x7x"
+              },
+              "supplier": {
+                "id": "cmp036jcb000hiwutqst9fmz1",
+                "name": "FreshFarm Supplies",
+                "email": "orders@freshfarm.ng",
+                "phone": "+2348076543210",
+                "address": "8 Market Road",
+                "city": "Ibadan",
+                "state": "Oyo State",
+                "contactName": "Funke Adeyemi",
+                "notes": null,
+                "isActive": true,
+                "createdAt": "2026-05-10T18:08:32.363Z",
+                "updatedAt": "2026-05-10T18:08:32.363Z",
+                "organizationId": "cmp036jax0006iwutellf9x7x"
+              },
+              "media": []
+            },
+            "variant": null
+          },
+          {
+            "id": "cmp036jf7000qiwut7n98o8a1",
+            "quantity": 49,
+            "reservedQty": 0,
+            "lowStockAlert": 10,
+            "reorderPoint": 20,
+            "createdAt": "2026-05-10T18:08:32.467Z",
+            "updatedAt": "2026-05-10T18:08:32.572Z",
+            "warehouseId": "cmp036jbm000biwut2f488iv7",
+            "productId": "cmp036je9000jiwutsmgua0zm",
+            "variantId": "cmp036jec000kiwut9te2yuk3",
+            "product": {
+              "id": "cmp036je9000jiwutsmgua0zm",
+              "name": "Samsung Galaxy A54",
+              "description": "Samsung smartphone with 6GB RAM, 128GB storage",
+              "sku": "SAM-A54-128",
+              "barcode": "1234567890124",
+              "unit": "piece",
+              "costPrice": 180000,
+              "sellingPrice": 230000,
+              "taxRate": null,
+              "isActive": true,
+              "createdAt": "2026-05-10T18:08:32.432Z",
+              "updatedAt": "2026-05-10T18:08:32.432Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x",
+              "categoryId": "cmp036jbr000ciwutwsld0u70",
+              "supplierId": "cmp036jc4000giwut6inatpuk",
+              "category": {
+                "id": "cmp036jbr000ciwutwsld0u70",
+                "name": "Electronics",
+                "description": "Electronic devices and accessories",
+                "parentId": null,
+                "createdAt": "2026-05-10T18:08:32.343Z",
+                "updatedAt": "2026-05-10T18:08:32.343Z",
+                "organizationId": "cmp036jax0006iwutellf9x7x"
+              },
+              "supplier": {
+                "id": "cmp036jc4000giwut6inatpuk",
+                "name": "TechZone Distributors",
+                "email": "sales@techzone.ng",
+                "phone": "+2348098765432",
+                "address": "45 Computer Village",
+                "city": "Lagos",
+                "state": "Lagos State",
+                "contactName": "Emeka Obi",
+                "notes": "Best prices on bulk electronics",
+                "isActive": true,
+                "createdAt": "2026-05-10T18:08:32.356Z",
+                "updatedAt": "2026-05-10T18:08:32.356Z",
+                "organizationId": "cmp036jax0006iwutellf9x7x"
+              },
+              "media": []
+            },
+            "variant": {
+              "id": "cmp036jec000kiwut9te2yuk3",
+              "name": "Black / 128GB",
+              "sku": "SAM-A54-128-BLK",
+              "barcode": null,
+              "costPrice": 180000,
+              "sellingPrice": 230000,
+              "attributes": {
+                "color": "Black",
+                "storage": "128GB"
+              },
+              "isActive": true,
+              "createdAt": "2026-05-10T18:08:32.432Z",
+              "updatedAt": "2026-05-10T18:08:32.432Z",
+              "productId": "cmp036je9000jiwutsmgua0zm"
+            }
+          },
+          {
+            "id": "cmp036jfe000siwut828bads6",
+            "quantity": 198,
+            "reservedQty": 0,
+            "lowStockAlert": 30,
+            "reorderPoint": 50,
+            "createdAt": "2026-05-10T18:08:32.474Z",
+            "updatedAt": "2026-05-10T18:08:32.542Z",
+            "warehouseId": "cmp036jbm000biwut2f488iv7",
+            "productId": "cmp036jen000miwutjqd53vxc",
+            "variantId": null,
+            "product": {
+              "id": "cmp036jen000miwutjqd53vxc",
+              "name": "USB-C Charging Cable",
+              "description": "Fast charging USB-C cable, 2 meters",
+              "sku": "USB-C-2M",
+              "barcode": null,
+              "unit": "piece",
+              "costPrice": 1500,
+              "sellingPrice": 3000,
+              "taxRate": null,
+              "isActive": true,
+              "createdAt": "2026-05-10T18:08:32.447Z",
+              "updatedAt": "2026-05-10T18:08:32.447Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x",
+              "categoryId": "cmp036jbv000diwuti55s1oob",
+              "supplierId": "cmp036jc4000giwut6inatpuk",
+              "category": {
+                "id": "cmp036jbv000diwuti55s1oob",
+                "name": "Accessories",
+                "description": "Device accessories",
+                "parentId": "cmp036jbr000ciwutwsld0u70",
+                "createdAt": "2026-05-10T18:08:32.347Z",
+                "updatedAt": "2026-05-10T18:08:32.347Z",
+                "organizationId": "cmp036jax0006iwutellf9x7x"
+              },
+              "supplier": {
+                "id": "cmp036jc4000giwut6inatpuk",
+                "name": "TechZone Distributors",
+                "email": "sales@techzone.ng",
+                "phone": "+2348098765432",
+                "address": "45 Computer Village",
+                "city": "Lagos",
+                "state": "Lagos State",
+                "contactName": "Emeka Obi",
+                "notes": "Best prices on bulk electronics",
+                "isActive": true,
+                "createdAt": "2026-05-10T18:08:32.356Z",
+                "updatedAt": "2026-05-10T18:08:32.356Z",
+                "organizationId": "cmp036jax0006iwutellf9x7x"
+              },
+              "media": []
+            },
+            "variant": null
+          },
+          {
+            "id": "cmp036jf1000piwutx19a4zw6",
+            "quantity": 24,
+            "reservedQty": 0,
+            "lowStockAlert": 5,
+            "reorderPoint": 10,
+            "createdAt": "2026-05-10T18:08:32.461Z",
+            "updatedAt": "2026-05-10T18:08:32.539Z",
+            "warehouseId": "cmp036jbm000biwut2f488iv7",
+            "productId": "cmp036jch000iiwutqjlt9jii",
+            "variantId": null,
+            "product": {
+              "id": "cmp036jch000iiwutqjlt9jii",
+              "name": "HP Laptop 15-inch",
+              "description": "HP laptop with Intel Core i5, 8GB RAM, 512GB SSD",
+              "sku": "HP-LAPTOP-15",
+              "barcode": "1234567890123",
+              "unit": "piece",
+              "costPrice": 350000,
+              "sellingPrice": 450000,
+              "taxRate": null,
+              "isActive": true,
+              "createdAt": "2026-05-10T18:08:32.369Z",
+              "updatedAt": "2026-05-10T18:08:32.369Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x",
+              "categoryId": "cmp036jbr000ciwutwsld0u70",
+              "supplierId": "cmp036jc4000giwut6inatpuk",
+              "category": {
+                "id": "cmp036jbr000ciwutwsld0u70",
+                "name": "Electronics",
+                "description": "Electronic devices and accessories",
+                "parentId": null,
+                "createdAt": "2026-05-10T18:08:32.343Z",
+                "updatedAt": "2026-05-10T18:08:32.343Z",
+                "organizationId": "cmp036jax0006iwutellf9x7x"
+              },
+              "supplier": {
+                "id": "cmp036jc4000giwut6inatpuk",
+                "name": "TechZone Distributors",
+                "email": "sales@techzone.ng",
+                "phone": "+2348098765432",
+                "address": "45 Computer Village",
+                "city": "Lagos",
+                "state": "Lagos State",
+                "contactName": "Emeka Obi",
+                "notes": "Best prices on bulk electronics",
+                "isActive": true,
+                "createdAt": "2026-05-10T18:08:32.356Z",
+                "updatedAt": "2026-05-10T18:08:32.356Z",
+                "organizationId": "cmp036jax0006iwutellf9x7x"
+              },
+              "media": []
+            },
+            "variant": null
+          },
+          {
+            "id": "cmp036jfl000uiwutj1gao63e",
+            "quantity": 8,
+            "reservedQty": 0,
+            "lowStockAlert": 3,
+            "reorderPoint": 5,
+            "createdAt": "2026-05-10T18:08:32.481Z",
+            "updatedAt": "2026-05-10T18:08:32.481Z",
+            "warehouseId": "cmp036jbm000biwut2f488iv7",
+            "productId": "cmp036jev000oiwutzeqf3iyo",
+            "variantId": null,
+            "product": {
+              "id": "cmp036jev000oiwutzeqf3iyo",
+              "name": "HP LaserJet Printer",
+              "description": "Wireless laser printer for office use",
+              "sku": "HP-LASERJET-PRO",
+              "barcode": null,
+              "unit": "piece",
+              "costPrice": 75000,
+              "sellingPrice": 95000,
+              "taxRate": null,
+              "isActive": true,
+              "createdAt": "2026-05-10T18:08:32.455Z",
+              "updatedAt": "2026-05-10T18:08:32.455Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x",
+              "categoryId": "cmp036jc0000fiwut353q5gc2",
+              "supplierId": "cmp036jc4000giwut6inatpuk",
+              "category": {
+                "id": "cmp036jc0000fiwut353q5gc2",
+                "name": "Office Supplies",
+                "description": "Office stationery and supplies",
+                "parentId": null,
+                "createdAt": "2026-05-10T18:08:32.352Z",
+                "updatedAt": "2026-05-10T18:08:32.352Z",
+                "organizationId": "cmp036jax0006iwutellf9x7x"
+              },
+              "supplier": {
+                "id": "cmp036jc4000giwut6inatpuk",
+                "name": "TechZone Distributors",
+                "email": "sales@techzone.ng",
+                "phone": "+2348098765432",
+                "address": "45 Computer Village",
+                "city": "Lagos",
+                "state": "Lagos State",
+                "contactName": "Emeka Obi",
+                "notes": "Best prices on bulk electronics",
+                "isActive": true,
+                "createdAt": "2026-05-10T18:08:32.356Z",
+                "updatedAt": "2026-05-10T18:08:32.356Z",
+                "organizationId": "cmp036jax0006iwutellf9x7x"
+              },
+              "media": []
+            },
+            "variant": null
+          },
+          {
+            "id": "cmp036jfb000riwutxebiz2tj",
+            "quantity": 30,
+            "reservedQty": 0,
+            "lowStockAlert": 10,
+            "reorderPoint": 15,
+            "createdAt": "2026-05-10T18:08:32.471Z",
+            "updatedAt": "2026-05-10T18:08:32.471Z",
+            "warehouseId": "cmp036jbm000biwut2f488iv7",
+            "productId": "cmp036je9000jiwutsmgua0zm",
+            "variantId": "cmp036jec000liwut6wuixnww",
+            "product": {
+              "id": "cmp036je9000jiwutsmgua0zm",
+              "name": "Samsung Galaxy A54",
+              "description": "Samsung smartphone with 6GB RAM, 128GB storage",
+              "sku": "SAM-A54-128",
+              "barcode": "1234567890124",
+              "unit": "piece",
+              "costPrice": 180000,
+              "sellingPrice": 230000,
+              "taxRate": null,
+              "isActive": true,
+              "createdAt": "2026-05-10T18:08:32.432Z",
+              "updatedAt": "2026-05-10T18:08:32.432Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x",
+              "categoryId": "cmp036jbr000ciwutwsld0u70",
+              "supplierId": "cmp036jc4000giwut6inatpuk",
+              "category": {
+                "id": "cmp036jbr000ciwutwsld0u70",
+                "name": "Electronics",
+                "description": "Electronic devices and accessories",
+                "parentId": null,
+                "createdAt": "2026-05-10T18:08:32.343Z",
+                "updatedAt": "2026-05-10T18:08:32.343Z",
+                "organizationId": "cmp036jax0006iwutellf9x7x"
+              },
+              "supplier": {
+                "id": "cmp036jc4000giwut6inatpuk",
+                "name": "TechZone Distributors",
+                "email": "sales@techzone.ng",
+                "phone": "+2348098765432",
+                "address": "45 Computer Village",
+                "city": "Lagos",
+                "state": "Lagos State",
+                "contactName": "Emeka Obi",
+                "notes": "Best prices on bulk electronics",
+                "isActive": true,
+                "createdAt": "2026-05-10T18:08:32.356Z",
+                "updatedAt": "2026-05-10T18:08:32.356Z",
+                "organizationId": "cmp036jax0006iwutellf9x7x"
+              },
+              "media": []
+            },
+            "variant": {
+              "id": "cmp036jec000liwut6wuixnww",
+              "name": "White / 128GB",
+              "sku": "SAM-A54-128-WHT",
+              "barcode": null,
+              "costPrice": 180000,
+              "sellingPrice": 235000,
+              "attributes": {
+                "color": "White",
+                "storage": "128GB"
+              },
+              "isActive": true,
+              "createdAt": "2026-05-10T18:08:32.432Z",
+              "updatedAt": "2026-05-10T18:08:32.432Z",
+              "productId": "cmp036je9000jiwutsmgua0zm"
+            }
+          }
+        ],
+        "pagination": {
+          "total": 6,
+          "page": 1,
+          "limit": 20,
+          "totalPages": 1
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "20-deliveries-list",
+    "method": "GET",
+    "path": "/internal/deliveries/acme-business",
+    "status": 200,
+    "ms": 39,
+    "response": {
+      "success": true,
+      "data": {
+        "deliveries": [
+          {
+            "id": "cmp036jhy001fiwuty3jrw3ui",
+            "status": "PROCESSING",
+            "trackingNumber": null,
+            "deliveryAddress": "24 Rumuola Road",
+            "city": "Port Harcourt",
+            "state": "Rivers State",
+            "deliveryFee": 1500,
+            "estimatedAt": "2026-05-12T18:08:32.563Z",
+            "dispatchedAt": null,
+            "deliveredAt": null,
+            "notes": null,
+            "createdAt": "2026-05-10T18:08:32.566Z",
+            "updatedAt": "2026-05-10T18:08:32.566Z",
+            "saleId": "cmp036jhk001ciwutydfaq49e",
+            "customerId": "cmp036jge0014iwutpwb1cr0w",
+            "assignedToId": "cmp036jat0005iwut6h5nhxxn",
+            "customer": {
+              "id": "cmp036jge0014iwutpwb1cr0w",
+              "type": "REGISTERED",
+              "firstName": "Tunde",
+              "lastName": "Bakare",
+              "email": "tunde.bakare@gmail.com",
+              "phone": "+2348055551234",
+              "address": "24 Rumuola Road",
+              "city": "Port Harcourt",
+              "state": "Rivers State",
+              "notes": null,
+              "company": null,
+              "status": "ACTIVE",
+              "isActive": true,
+              "createdAt": "2026-05-10T18:08:32.510Z",
+              "updatedAt": "2026-05-10T18:08:32.510Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x"
+            },
+            "assignedTo": {
+              "id": "cmp036jat0005iwut6h5nhxxn",
+              "firstName": "Biodun",
+              "lastName": "Adeleke"
+            },
+            "sale": {
+              "reference": "SALE-SEED-002",
+              "totalAmount": 230000
+            }
+          }
+        ],
+        "pagination": {
+          "total": 1,
+          "page": 1,
+          "limit": 20,
+          "totalPages": 1
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "21-deliveries-stats",
+    "method": "GET",
+    "path": "/internal/deliveries/acme-business/stats",
+    "status": 200,
+    "ms": 21,
+    "response": {
+      "success": true,
+      "data": {
+        "PROCESSING": 1
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "PERM",
+    "label": "22-warehouse",
+    "method": "GET",
+    "path": "/internal/warehouses/acme-business",
+    "status": 403,
+    "ms": 8,
+    "response": {
+      "success": false,
+      "message": "Feature 'warehouses' is not available on 'starter' plan"
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "23-notifications-list",
+    "method": "GET",
+    "path": "/system/notifications/acme-business",
+    "status": 200,
+    "ms": 25,
+    "response": {
+      "success": true,
+      "data": {
+        "items": [
+          {
+            "id": "cmp036jkg001wiwut10olf7gk",
+            "type": "SYSTEM_ALERT",
+            "title": "Welcome to Acme Business Platform",
+            "message": "Your account has been successfully created. Start by setting up your organization.",
+            "data": null,
+            "isRead": false,
+            "isArchived": false,
+            "priority": "MEDIUM",
+            "actionUrl": "/dashboard/org/setup",
+            "actionLabel": "Setup Organization",
+            "expiresAt": null,
+            "createdAt": "2026-05-10T18:08:32.656Z",
+            "readAt": null,
+            "archivedAt": null,
+            "organizationId": "cmp036jax0006iwutellf9x7x",
+            "userId": "cmp036jan0003iwut2d6psa3b",
+            "channels": [
+              "in_app"
+            ]
+          },
+          {
+            "id": "cmp036jkh001ziwutwvlakun2",
+            "type": "SYSTEM_ALERT",
+            "title": "New Feature: Advanced Analytics",
+            "message": "We've launched advanced analytics dashboard. Check it out!",
+            "data": null,
+            "isRead": true,
+            "isArchived": false,
+            "priority": "LOW",
+            "actionUrl": null,
+            "actionLabel": null,
+            "expiresAt": null,
+            "createdAt": "2026-05-10T18:08:32.656Z",
+            "readAt": "2026-05-10T18:08:32.647Z",
+            "archivedAt": null,
+            "organizationId": "cmp036jax0006iwutellf9x7x",
+            "userId": "cmp036jan0003iwut2d6psa3b",
+            "channels": [
+              "in_app"
+            ]
+          }
+        ],
+        "total": 2,
+        "page": 1,
+        "limit": 50,
+        "hasNext": false,
+        "hasPrev": false
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "24-notif-unread",
+    "method": "GET",
+    "path": "/system/notifications/acme-business/unread-count",
+    "status": 200,
+    "ms": 13,
+    "response": {
+      "success": true,
+      "data": {
+        "count": 1
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "25-notif-stats",
+    "method": "GET",
+    "path": "/system/notifications/acme-business/stats",
+    "status": 200,
+    "ms": 24,
+    "response": {
+      "success": true,
+      "data": {
+        "total": 2,
+        "unread": 1,
+        "archived": 0,
+        "byType": {
+          "SYSTEM_ALERT": 2
+        },
+        "byPriority": {
+          "LOW": 1,
+          "MEDIUM": 1
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "26-notif-prefs",
+    "method": "GET",
+    "path": "/system/notifications/acme-business/preferences",
+    "status": 200,
+    "ms": 14,
+    "response": {
+      "success": true,
+      "data": {
+        "email": {
+          "enabled": true,
+          "types": [
+            "SYSTEM_ALERT",
+            "BILLING_FAILED",
+            "SUBSCRIPTION_RENEWED"
+          ]
+        },
+        "push": {
+          "enabled": false,
+          "types": []
+        },
+        "inApp": {
+          "enabled": true,
+          "types": [
+            "SYSTEM_ALERT",
+            "LOW_STOCK",
+            "SALE_COMPLETED",
+            "PAYMENT_RECEIVED",
+            "STOCK_TRANSFER_SENT",
+            "DELIVERY_UPDATED",
+            "TEAM_INVITATION",
+            "PURCHASE_ORDER_RECEIVED",
+            "BILLING_FAILED",
+            "SUBSCRIPTION_RENEWED"
+          ]
+        },
+        "digestFrequency": "DAILY"
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "FAIL",
+    "label": "27-blog-public",
+    "method": "GET",
+    "path": "/public/blog/org/acme-business/posts",
+    "status": 401,
+    "ms": 5,
+    "response": {
+      "success": false,
+      "message": "API key missing"
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "28-blog-internal",
+    "method": "GET",
+    "path": "/internal/blog/acme-business/posts",
+    "status": 200,
+    "ms": 37,
+    "response": {
+      "success": true,
+      "data": {
+        "posts": [
+          {
+            "id": "cmp036jjk001siwutpaya0vq2",
+            "title": "Getting Started with Inventory Management",
+            "slug": "getting-started-with-inventory-management",
+            "excerpt": "Learn how to effectively manage your inventory with our platform",
+            "content": "This is a comprehensive guide on inventory management best practices...",
+            "coverImage": null,
+            "status": "PUBLISHED",
+            "isFeatured": true,
+            "isPinned": false,
+            "isInternal": false,
+            "publishedAt": "2026-05-10T18:08:32.621Z",
+            "viewCount": 0,
+            "metaTitle": null,
+            "metaDescription": null,
+            "metaKeywords": null,
+            "createdAt": "2026-05-10T18:08:32.624Z",
+            "updatedAt": "2026-05-10T18:08:32.624Z",
+            "organizationId": "cmp036jax0006iwutellf9x7x",
+            "authorId": "cmp036jan0003iwut2d6psa3b",
+            "categoryId": "cmp036jj9001piwutb68hsz9e",
+            "author": {
+              "id": "cmp036jan0003iwut2d6psa3b",
+              "firstName": "Chukwuemeka",
+              "lastName": "Okafor",
+              "avatarUrl": null
+            },
+            "category": {
+              "id": "cmp036jj9001piwutb68hsz9e",
+              "name": "Business",
+              "slug": "business",
+              "description": "Business insights and strategies",
+              "createdAt": "2026-05-10T18:08:32.613Z",
+              "updatedAt": "2026-05-10T18:08:32.613Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x"
+            },
+            "tags": [
+              {
+                "postId": "cmp036jjk001siwutpaya0vq2",
+                "tagId": "cmp036jjf001riwutqvsvsusd",
+                "tag": {
+                  "id": "cmp036jjf001riwutqvsvsusd",
+                  "name": "Entrepreneurship",
+                  "slug": "entrepreneurship",
+                  "createdAt": "2026-05-10T18:08:32.619Z",
+                  "organizationId": "cmp036jax0006iwutellf9x7x"
+                }
+              }
+            ],
+            "_count": {
+              "comments": 1
+            }
+          },
+          {
+            "id": "cmp036jjt001tiwutwt691460",
+            "title": "The Future of E-commerce Technology",
+            "slug": "future-of-ecommerce-technology",
+            "excerpt": "Exploring emerging technologies in e-commerce",
+            "content": "E-commerce is evolving rapidly with new technologies...",
+            "coverImage": null,
+            "status": "PUBLISHED",
+            "isFeatured": false,
+            "isPinned": false,
+            "isInternal": false,
+            "publishedAt": "2026-05-09T18:08:32.630Z",
+            "viewCount": 0,
+            "metaTitle": null,
+            "metaDescription": null,
+            "metaKeywords": null,
+            "createdAt": "2026-05-10T18:08:32.633Z",
+            "updatedAt": "2026-05-10T18:08:32.633Z",
+            "organizationId": "cmp036jax0006iwutellf9x7x",
+            "authorId": "cmp036jaq0004iwutdye69fl9",
+            "categoryId": "cmp036jj6001oiwutqlet2ml5",
+            "author": {
+              "id": "cmp036jaq0004iwutdye69fl9",
+              "firstName": "Amara",
+              "lastName": "Nwosu",
+              "avatarUrl": null
+            },
+            "category": {
+              "id": "cmp036jj6001oiwutqlet2ml5",
+              "name": "Technology",
+              "slug": "technology",
+              "description": "Latest tech news and updates",
+              "createdAt": "2026-05-10T18:08:32.610Z",
+              "updatedAt": "2026-05-10T18:08:32.610Z",
+              "organizationId": "cmp036jax0006iwutellf9x7x"
+            },
+            "tags": [
+              {
+                "postId": "cmp036jjt001tiwutwt691460",
+                "tagId": "cmp036jjd001qiwut4ve93sxr",
+                "tag": {
+                  "id": "cmp036jjd001qiwut4ve93sxr",
+                  "name": "Software",
+                  "slug": "software",
+                  "createdAt": "2026-05-10T18:08:32.617Z",
+                  "organizationId": "cmp036jax0006iwutellf9x7x"
+                }
+              }
+            ],
+            "_count": {
+              "comments": 0
+            }
+          }
+        ],
+        "pagination": {
+          "total": 2,
+          "page": 1,
+          "limit": 10,
+          "totalPages": 1
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "29-blog-categories",
+    "method": "GET",
+    "path": "/internal/blog/acme-business/categories",
+    "status": 200,
+    "ms": 10,
+    "response": {
+      "success": true,
+      "data": [
+        {
+          "id": "cmp036jj9001piwutb68hsz9e",
+          "name": "Business",
+          "slug": "business",
+          "description": "Business insights and strategies",
+          "createdAt": "2026-05-10T18:08:32.613Z",
+          "updatedAt": "2026-05-10T18:08:32.613Z",
+          "organizationId": "cmp036jax0006iwutellf9x7x",
+          "_count": {
+            "posts": 1
+          }
+        },
+        {
+          "id": "cmp036jj6001oiwutqlet2ml5",
+          "name": "Technology",
+          "slug": "technology",
+          "description": "Latest tech news and updates",
+          "createdAt": "2026-05-10T18:08:32.610Z",
+          "updatedAt": "2026-05-10T18:08:32.610Z",
+          "organizationId": "cmp036jax0006iwutellf9x7x",
+          "_count": {
+            "posts": 1
+          }
+        }
+      ],
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "30-blog-tags",
+    "method": "GET",
+    "path": "/internal/blog/acme-business/tags",
+    "status": 200,
+    "ms": 11,
+    "response": {
+      "success": true,
+      "data": [
+        {
+          "id": "cmp036jjf001riwutqvsvsusd",
+          "name": "Entrepreneurship",
+          "slug": "entrepreneurship",
+          "createdAt": "2026-05-10T18:08:32.619Z",
+          "organizationId": "cmp036jax0006iwutellf9x7x",
+          "_count": {
+            "posts": 1
+          }
+        },
+        {
+          "id": "cmp036jjd001qiwut4ve93sxr",
+          "name": "Software",
+          "slug": "software",
+          "createdAt": "2026-05-10T18:08:32.617Z",
+          "organizationId": "cmp036jax0006iwutellf9x7x",
+          "_count": {
+            "posts": 1
+          }
+        }
+      ],
+      "error": null
+    }
+  },
+  {
+    "ok": "PERM",
+    "label": "31-newsletter-subscribers",
+    "method": "GET",
+    "path": "/internal/blog/acme-business/newsletter/subscribers",
+    "status": 403,
+    "ms": 5,
+    "response": {
+      "success": false,
+      "message": "Insufficient permissions"
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "32-billing-plans",
+    "method": "GET",
+    "path": "/system/billing/plans",
+    "status": 200,
+    "ms": 14,
+    "response": {
+      "success": true,
+      "data": [
+        {
+          "id": "cmp036iw50000iwutmgolyhu2",
+          "name": "Starter",
+          "description": "Perfect for small businesses just getting started",
+          "monthlyPrice": 5000,
+          "yearlyPrice": 54000,
+          "currency": "USD",
+          "features": [
+            "Products",
+            "Sales",
+            "Inventory",
+            "Customers"
+          ],
+          "limits": {
+            "members": 3,
+            "storage": 1000,
+            "projects": 5,
+            "apiCalls": 10000
+          },
+          "isActive": true
+        },
+        {
+          "id": "cmp036iwf0001iwutnprq5pey",
+          "name": "Pro",
+          "description": "For growing businesses that need more power",
+          "monthlyPrice": 15000,
+          "yearlyPrice": 150000,
+          "currency": "USD",
+          "features": [],
+          "limits": {
+            "members": 10,
+            "storage": 1000,
+            "projects": 50,
+            "apiCalls": 10000
+          },
+          "isActive": true
+        },
+        {
+          "id": "cmp036iwi0002iwutnj0sp6rw",
+          "name": "Enterprise",
+          "description": "For large organizations with advanced needs",
+          "monthlyPrice": 50000,
+          "yearlyPrice": 500000,
+          "currency": "USD",
+          "features": [
+            "Products",
+            "Sales",
+            "Inventory",
+            "Customers",
+            "Warehouses",
+            "Blog",
+            "Recipes",
+            "Analytics",
+            "Newsletter"
+          ],
+          "limits": {
+            "members": 100,
+            "storage": 1000,
+            "projects": 999,
+            "apiCalls": 10000
+          },
+          "isActive": true
+        }
+      ],
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "33-subscription",
+    "method": "GET",
+    "path": "/system/billing/acme-business/subscription",
+    "status": 200,
+    "ms": 22,
+    "response": {
+      "success": true,
+      "data": {
+        "id": "cmp036jbh000aiwut9iaoverl",
+        "organizationId": "cmp036jax0006iwutellf9x7x",
+        "planId": "cmp036iwf0001iwutnprq5pey",
+        "plan": {
+          "id": "cmp036iwf0001iwutnprq5pey",
+          "name": "Pro",
+          "description": "For growing businesses that need more power",
+          "monthlyPrice": 15000,
+          "yearlyPrice": 150000,
+          "currency": "USD",
+          "features": [],
+          "limits": {
+            "members": 10,
+            "storage": 1000,
+            "projects": 50,
+            "apiCalls": 10000
+          },
+          "isActive": true
+        },
+        "status": "ACTIVE",
+        "currentPeriodStart": "2026-05-10T18:08:32.328Z",
+        "currentPeriodEnd": "2026-06-10T18:08:32.328Z",
+        "cancelAtPeriodEnd": false,
+        "trialEnd": null,
+        "createdAt": "2026-05-10T18:08:32.333Z",
+        "updatedAt": "2026-05-10T18:08:32.333Z"
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "PERM",
+    "label": "34-analytics-metrics",
+    "method": "GET",
+    "path": "/internal/analytics/acme-business/metrics",
+    "status": 403,
+    "ms": 8,
+    "response": {
+      "success": false,
+      "message": "Feature 'analytics' is not available on 'starter' plan"
+    }
+  },
+  {
+    "ok": "PERM",
+    "label": "35-analytics-revenue",
+    "method": "GET",
+    "path": "/internal/analytics/acme-business/revenue",
+    "status": 403,
+    "ms": 10,
+    "response": {
+      "success": false,
+      "message": "Feature 'analytics' is not available on 'starter' plan"
+    }
+  },
+  {
+    "ok": "PERM",
+    "label": "36-analytics-inventory",
+    "method": "GET",
+    "path": "/internal/analytics/acme-business/inventory",
+    "status": 403,
+    "ms": 14,
+    "response": {
+      "success": false,
+      "message": "Feature 'analytics' is not available on 'starter' plan"
+    }
+  },
+  {
+    "ok": "PERM",
+    "label": "37-analytics-channels",
+    "method": "GET",
+    "path": "/internal/analytics/acme-business/channels",
+    "status": 403,
+    "ms": 9,
+    "response": {
+      "success": false,
+      "message": "Feature 'analytics' is not available on 'starter' plan"
+    }
+  },
+  {
+    "ok": "PERM",
+    "label": "38-analytics-top-cust",
+    "method": "GET",
+    "path": "/internal/analytics/acme-business/customers/top",
+    "status": 403,
+    "ms": 8,
+    "response": {
+      "success": false,
+      "message": "Feature 'analytics' is not available on 'starter' plan"
+    }
+  },
+  {
+    "ok": "PERM",
+    "label": "39-audit-logs",
+    "method": "GET",
+    "path": "/system/audit/acme-business/logs",
+    "status": 403,
+    "ms": 7,
+    "response": {
+      "success": false,
+      "message": "Insufficient permissions"
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "40-industries",
+    "method": "GET",
+    "path": "/internal/industries",
+    "status": 200,
+    "ms": 5,
+    "response": {
+      "success": true,
+      "data": [
+        {
+          "id": "general",
+          "label": "General Business",
+          "description": "Standard business operations platform",
+          "moduleCount": 7,
+          "suggestedRoles": [
+            {
+              "key": "OWNER",
+              "label": "Owner"
+            },
+            {
+              "key": "ADMIN",
+              "label": "Administrator"
+            },
+            {
+              "key": "MEMBER",
+              "label": "Staff"
+            },
+            {
+              "key": "VIEWER",
+              "label": "Viewer"
+            }
+          ]
+        },
+        {
+          "id": "retail",
+          "label": "Retail",
+          "description": "Retail store operations with POS support",
+          "moduleCount": 7,
+          "suggestedRoles": [
+            {
+              "key": "OWNER",
+              "label": "Store Owner"
+            },
+            {
+              "key": "ADMIN",
+              "label": "Store Manager"
+            },
+            {
+              "key": "MEMBER",
+              "label": "Sales Associate"
+            },
+            {
+              "key": "VIEWER",
+              "label": "Inventory Clerk"
+            }
+          ]
+        },
+        {
+          "id": "logistics",
+          "label": "Transport & Logistics",
+          "description": "Fleet, delivery, and warehouse management",
+          "moduleCount": 6,
+          "suggestedRoles": [
+            {
+              "key": "OWNER",
+              "label": "Fleet Owner"
+            },
+            {
+              "key": "ADMIN",
+              "label": "Operations Manager"
+            },
+            {
+              "key": "MEMBER",
+              "label": "Driver / Dispatcher"
+            },
+            {
+              "key": "VIEWER",
+              "label": "Client"
+            }
+          ]
+        },
+        {
+          "id": "religious",
+          "label": "Religious Organization",
+          "description": "Church, mosque, or religious community management",
+          "moduleCount": 6,
+          "suggestedRoles": [
+            {
+              "key": "OWNER",
+              "label": "Senior Pastor / Imam"
+            },
+            {
+              "key": "ADMIN",
+              "label": "Administrator"
+            },
+            {
+              "key": "MEMBER",
+              "label": "Ministry Leader"
+            },
+            {
+              "key": "VIEWER",
+              "label": "Congregant"
+            }
+          ]
+        },
+        {
+          "id": "healthcare",
+          "label": "Healthcare",
+          "description": "Medical practice and clinic management",
+          "moduleCount": 6,
+          "suggestedRoles": [
+            {
+              "key": "OWNER",
+              "label": "Medical Director"
+            },
+            {
+              "key": "ADMIN",
+              "label": "Practice Manager"
+            },
+            {
+              "key": "MEMBER",
+              "label": "Healthcare Provider"
+            },
+            {
+              "key": "VIEWER",
+              "label": "Receptionist"
+            }
+          ]
+        },
+        {
+          "id": "education",
+          "label": "Education",
+          "description": "School, academy, or training center management",
+          "moduleCount": 6,
+          "suggestedRoles": [
+            {
+              "key": "OWNER",
+              "label": "School Director"
+            },
+            {
+              "key": "ADMIN",
+              "label": "Administrator"
+            },
+            {
+              "key": "MEMBER",
+              "label": "Instructor"
+            },
+            {
+              "key": "VIEWER",
+              "label": "Student"
+            }
+          ]
+        },
+        {
+          "id": "fintech",
+          "label": "Financial Technology",
+          "description": "Payment processing and financial services",
+          "moduleCount": 5,
+          "suggestedRoles": [
+            {
+              "key": "OWNER",
+              "label": "CEO / Founder"
+            },
+            {
+              "key": "ADMIN",
+              "label": "Compliance Officer"
+            },
+            {
+              "key": "MEMBER",
+              "label": "Analyst"
+            },
+            {
+              "key": "VIEWER",
+              "label": "Auditor"
+            }
+          ]
+        },
+        {
+          "id": "agency",
+          "label": "Agency / Service Business",
+          "description": "Marketing agency, consultancy, or professional services",
+          "moduleCount": 6,
+          "suggestedRoles": [
+            {
+              "key": "OWNER",
+              "label": "Agency Owner"
+            },
+            {
+              "key": "ADMIN",
+              "label": "Project Manager"
+            },
+            {
+              "key": "MEMBER",
+              "label": "Team Member"
+            },
+            {
+              "key": "VIEWER",
+              "label": "Client"
+            }
+          ]
+        }
+      ],
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "41-industry-term",
+    "method": "GET",
+    "path": "/internal/industries/acme-business/terminology",
+    "status": 200,
+    "ms": 8,
+    "response": {
+      "success": true,
+      "data": {
+        "industry": "general",
+        "label": "General Business",
+        "terminology": {},
+        "enabledModules": [
+          "inventory",
+          "sales",
+          "customers",
+          "billing",
+          "team",
+          "blog",
+          "analytics"
+        ]
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "42-compliance-export",
+    "method": "GET",
+    "path": "/system/compliance/me/export",
+    "status": 200,
+    "ms": 24,
+    "response": {
+      "success": true,
+      "data": {
+        "exportedAt": "2026-05-10T19:35:56.628Z",
+        "user": {
+          "id": "cmp036jan0003iwut2d6psa3b",
+          "email": "owner@acmebiz.com",
+          "firstName": "Chukwuemeka",
+          "lastName": "Okafor",
+          "avatarUrl": null,
+          "emailVerified": true,
+          "createdAt": "2026-05-10T18:08:32.303Z",
+          "updatedAt": "2026-05-10T18:08:32.303Z"
+        },
+        "memberships": [
+          {
+            "id": "cmp036jb80007iwutp04bqqwg",
+            "role": "OWNER",
+            "joinedAt": "2026-05-10T18:08:32.324Z",
+            "organizationId": "cmp036jax0006iwutellf9x7x",
+            "userId": "cmp036jan0003iwut2d6psa3b",
+            "organization": {
+              "id": "cmp036jax0006iwutellf9x7x",
+              "name": "Acme Business Ltd",
+              "slug": "acme-business"
+            }
+          }
+        ],
+        "sessions": [
+          {
+            "id": "cmp03kimu0000iwutq3ubims6",
+            "ipAddress": "::1",
+            "userAgent": "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Mobile Safari/537.36",
+            "expiresAt": "2026-05-17T18:19:24.617Z",
+            "createdAt": "2026-05-10T18:19:24.629Z"
+          },
+          {
+            "id": "cmp03obz30002iwutx7gs5prs",
+            "ipAddress": "::1",
+            "userAgent": "curl/8.18.0",
+            "expiresAt": "2026-05-17T18:22:22.622Z",
+            "createdAt": "2026-05-10T18:22:22.623Z"
+          },
+          {
+            "id": "cmp03q1f70004iwutz2ct0cfz",
+            "ipAddress": "::1",
+            "userAgent": "curl/8.18.0",
+            "expiresAt": "2026-05-17T18:23:42.259Z",
+            "createdAt": "2026-05-10T18:23:42.259Z"
+          },
+          {
+            "id": "cmp03rqfs0006iwutgu0wo2qk",
+            "ipAddress": "::1",
+            "userAgent": "node",
+            "expiresAt": "2026-05-17T18:25:01.335Z",
+            "createdAt": "2026-05-10T18:25:01.336Z"
+          },
+          {
+            "id": "cmp03vjs30000j4utp3b7z0xy",
+            "ipAddress": "::ffff:127.0.0.1",
+            "userAgent": "curl/7.83.1",
+            "expiresAt": "2026-05-17T18:27:59.319Z",
+            "createdAt": "2026-05-10T18:27:59.331Z"
+          },
+          {
+            "id": "cmp03zx7e0002j4utf8j7bv3d",
+            "ipAddress": "::1",
+            "userAgent": "curl/8.18.0",
+            "expiresAt": "2026-05-17T18:31:23.353Z",
+            "createdAt": "2026-05-10T18:31:23.354Z"
+          },
+          {
+            "id": "cmp047uu80002lkute2f10yv4",
+            "ipAddress": "::1",
+            "userAgent": "curl/8.18.0",
+            "expiresAt": "2026-05-17T18:37:33.534Z",
+            "createdAt": "2026-05-10T18:37:33.536Z"
+          },
+          {
+            "id": "cmp04bejg000080uthuy418kr",
+            "ipAddress": "::1",
+            "userAgent": "curl/8.18.0",
+            "expiresAt": "2026-05-17T18:40:19.023Z",
+            "createdAt": "2026-05-10T18:40:19.035Z"
+          },
+          {
+            "id": "cmp04kbhy000980ut3iuqhn24",
+            "ipAddress": "::1",
+            "userAgent": "curl/8.18.0",
+            "expiresAt": "2026-05-17T18:47:14.998Z",
+            "createdAt": "2026-05-10T18:47:14.998Z"
+          },
+          {
+            "id": "cmp04kk13000b80ut7zbil9uo",
+            "ipAddress": "::1",
+            "userAgent": "curl/8.18.0",
+            "expiresAt": "2026-05-17T18:47:26.055Z",
+            "createdAt": "2026-05-10T18:47:26.055Z"
+          },
+          {
+            "id": "cmp04o2m1000d80ut2mtlm4aj",
+            "ipAddress": "::1",
+            "userAgent": "node",
+            "expiresAt": "2026-05-17T18:50:10.104Z",
+            "createdAt": "2026-05-10T18:50:10.105Z"
+          },
+          {
+            "id": "cmp04pju3000h80utowawknlw",
+            "ipAddress": "::1",
+            "userAgent": "node",
+            "expiresAt": "2026-05-17T18:51:19.082Z",
+            "createdAt": "2026-05-10T18:51:19.083Z"
+          },
+          {
+            "id": "cmp04qlro000j80utfl9hj9iq",
+            "ipAddress": "::1",
+            "userAgent": "node",
+            "expiresAt": "2026-05-17T18:52:08.243Z",
+            "createdAt": "2026-05-10T18:52:08.244Z"
+          },
+          {
+            "id": "cmp04tz7z000l80utx06k6j06",
+            "ipAddress": "::1",
+            "userAgent": "curl/8.18.0",
+            "expiresAt": "2026-05-17T18:54:45.647Z",
+            "createdAt": "2026-05-10T18:54:45.647Z"
+          },
+          {
+            "id": "cmp04wxih0000vsutvp2lc1u7",
+            "ipAddress": "::1",
+            "userAgent": "node",
+            "expiresAt": "2026-05-17T18:57:03.388Z",
+            "createdAt": "2026-05-10T18:57:03.400Z"
+          },
+          {
+            "id": "cmp050jhz0000gguts5wschx4",
+            "ipAddress": "::1",
+            "userAgent": "curl/8.18.0",
+            "expiresAt": "2026-05-17T18:59:51.850Z",
+            "createdAt": "2026-05-10T18:59:51.863Z"
+          },
+          {
+            "id": "cmp050qhu0002gguttdzr4964",
+            "ipAddress": "::1",
+            "userAgent": "node",
+            "expiresAt": "2026-05-17T19:00:00.929Z",
+            "createdAt": "2026-05-10T19:00:00.930Z"
+          },
+          {
+            "id": "cmp054el10000ycutud1skvr6",
+            "ipAddress": "::1",
+            "userAgent": "node",
+            "expiresAt": "2026-05-17T19:02:52.093Z",
+            "createdAt": "2026-05-10T19:02:52.117Z"
+          },
+          {
+            "id": "cmp059wfx0000hsut4x4qcsun",
+            "ipAddress": "::1",
+            "userAgent": "node",
+            "expiresAt": "2026-05-17T19:07:08.524Z",
+            "createdAt": "2026-05-10T19:07:08.541Z"
+          },
+          {
+            "id": "cmp05fnb00000xcutw66damfk",
+            "ipAddress": "::1",
+            "userAgent": "node",
+            "expiresAt": "2026-05-17T19:11:36.619Z",
+            "createdAt": "2026-05-10T19:11:36.636Z"
+          },
+          {
+            "id": "cmp05nyin0000j0utk3i3t8yh",
+            "ipAddress": "::1",
+            "userAgent": "node",
+            "expiresAt": "2026-05-17T19:18:04.397Z",
+            "createdAt": "2026-05-10T19:18:04.414Z"
+          },
+          {
+            "id": "cmp05snhc00009wut275a4bgn",
+            "ipAddress": "::1",
+            "userAgent": "node",
+            "expiresAt": "2026-05-17T19:21:43.372Z",
+            "createdAt": "2026-05-10T19:21:43.391Z"
+          },
+          {
+            "id": "cmp05xv4300029wutoyr5f5e5",
+            "ipAddress": "::1",
+            "userAgent": "node",
+            "expiresAt": "2026-05-17T19:25:46.562Z",
+            "createdAt": "2026-05-10T19:25:46.563Z"
+          },
+          {
+            "id": "cmp05xwmz00069wut5tcsoqa5",
+            "ipAddress": "::1",
+            "userAgent": "node",
+            "expiresAt": "2026-05-17T19:25:48.538Z",
+            "createdAt": "2026-05-10T19:25:48.539Z"
+          },
+          {
+            "id": "cmp063kyf0000fcuts09n7gqd",
+            "ipAddress": "::1",
+            "userAgent": "node",
+            "expiresAt": "2026-05-17T19:30:13.315Z",
+            "createdAt": "2026-05-10T19:30:13.334Z"
+          },
+          {
+            "id": "cmp063lmy0002fcuttpe1exui",
+            "ipAddress": "::1",
+            "userAgent": "node",
+            "expiresAt": "2026-05-17T19:30:14.217Z",
+            "createdAt": "2026-05-10T19:30:14.218Z"
+          },
+          {
+            "id": "cmp0650on00009suttnkblzgi",
+            "ipAddress": "::1",
+            "userAgent": "curl/8.18.0",
+            "expiresAt": "2026-05-17T19:31:20.357Z",
+            "createdAt": "2026-05-10T19:31:20.375Z"
+          },
+          {
+            "id": "cmp06aw640000mcutgj8d4tki",
+            "ipAddress": "::1",
+            "userAgent": "node",
+            "expiresAt": "2026-05-17T19:35:54.443Z",
+            "createdAt": "2026-05-10T19:35:54.460Z"
+          },
+          {
+            "id": "cmp06awuq0002mcuti1xvn63p",
+            "ipAddress": "::1",
+            "userAgent": "node",
+            "expiresAt": "2026-05-17T19:35:55.345Z",
+            "createdAt": "2026-05-10T19:35:55.346Z"
+          }
+        ],
+        "notifications": [
+          {
+            "id": "cmp036jkg001wiwut10olf7gk",
+            "type": "SYSTEM_ALERT",
+            "title": "Welcome to Acme Business Platform",
+            "message": "Your account has been successfully created. Start by setting up your organization.",
+            "isRead": false,
+            "createdAt": "2026-05-10T18:08:32.656Z"
+          },
+          {
+            "id": "cmp036jkh001ziwutwvlakun2",
+            "type": "SYSTEM_ALERT",
+            "title": "New Feature: Advanced Analytics",
+            "message": "We've launched advanced analytics dashboard. Check it out!",
+            "isRead": true,
+            "createdAt": "2026-05-10T18:08:32.656Z"
+          }
+        ],
+        "auditLogs": [
+          {
+            "id": "cmp036jkp0021iwutslx3v7jh",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T18:08:32.664Z"
+          },
+          {
+            "id": "cmp036jkp0022iwutewl6lwle",
+            "action": "CREATED",
+            "entity": "Organization",
+            "entityId": "cmp036jax0006iwutellf9x7x",
+            "createdAt": "2026-05-10T18:08:32.664Z"
+          },
+          {
+            "id": "cmp036jkp0023iwut5xiwrp6s",
+            "action": "CREATED",
+            "entity": "Warehouse",
+            "entityId": "cmp036jbm000biwut2f488iv7",
+            "createdAt": "2026-05-10T18:08:32.664Z"
+          },
+          {
+            "id": "cmp036jkp0027iwutvf9cxc66",
+            "action": "CREATED",
+            "entity": "BlogPost",
+            "entityId": "cmp036jjk001siwutpaya0vq2",
+            "createdAt": "2026-05-10T18:08:32.664Z"
+          },
+          {
+            "id": "cmp03kipa0001iwutfexf8uve",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T18:19:24.718Z"
+          },
+          {
+            "id": "cmp03obza0003iwut8ichqw9r",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T18:22:22.629Z"
+          },
+          {
+            "id": "cmp03q1fe0005iwutp4uztypr",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T18:23:42.266Z"
+          },
+          {
+            "id": "cmp03rqhv0007iwut43aodoua",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T18:25:01.411Z"
+          },
+          {
+            "id": "cmp03vjvy0001j4utau49af1r",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T18:27:59.470Z"
+          },
+          {
+            "id": "cmp03zx7m0003j4ut5fejwntu",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T18:31:23.362Z"
+          },
+          {
+            "id": "cmp047uuk0003lkuttibqer8y",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T18:37:33.548Z"
+          },
+          {
+            "id": "cmp04bejv000180utz6ic2mrg",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T18:40:19.051Z"
+          },
+          {
+            "id": "cmp04kbi5000a80ut54hqxrl4",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T18:47:15.005Z"
+          },
+          {
+            "id": "cmp04kk19000c80ut37w6yf28",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T18:47:26.061Z"
+          },
+          {
+            "id": "cmp04o2m8000e80uto0kf35ql",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T18:50:10.112Z"
+          },
+          {
+            "id": "cmp04pju9000i80utpj0tswzc",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T18:51:19.089Z"
+          },
+          {
+            "id": "cmp04qlrt000k80ut5h79vvtd",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T18:52:08.249Z"
+          },
+          {
+            "id": "cmp04tz85000m80utz6mvn15z",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T18:54:45.653Z"
+          },
+          {
+            "id": "cmp04wxko0001vsut5s222sqa",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T18:57:03.480Z"
+          },
+          {
+            "id": "cmp050jig0001gguteq7ni4ak",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T18:59:51.880Z"
+          },
+          {
+            "id": "cmp050qi10003ggutrs16dkx3",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T19:00:00.937Z"
+          },
+          {
+            "id": "cmp054eli0001ycutck5lvddh",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T19:02:52.134Z"
+          },
+          {
+            "id": "cmp059wgg0001hsutlqn5pym9",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T19:07:08.560Z"
+          },
+          {
+            "id": "cmp05fnbl0001xcut7m5ko3li",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T19:11:36.657Z"
+          },
+          {
+            "id": "cmp05nyj90001j0utf6q8wsek",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T19:18:04.436Z"
+          },
+          {
+            "id": "cmp05snhu00019wut3kyavovm",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T19:21:43.410Z"
+          },
+          {
+            "id": "cmp05xv4900039wutpdyxom5j",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T19:25:46.569Z"
+          },
+          {
+            "id": "cmp05xwn300079wut4yekk303",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T19:25:48.543Z"
+          },
+          {
+            "id": "cmp05xx1i00099wuta3ob1pn9",
+            "action": "CREATED",
+            "entity": "Customer",
+            "entityId": "cmp05xwyn00089wutxqh60n1f",
+            "createdAt": "2026-05-10T19:25:49.061Z"
+          },
+          {
+            "id": "cmp063kyz0001fcutkwamlmaq",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T19:30:13.355Z"
+          },
+          {
+            "id": "cmp063ln30003fcute4i3gnyy",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T19:30:14.223Z"
+          },
+          {
+            "id": "cmp063m490005fcutlwobhug4",
+            "action": "CREATED",
+            "entity": "Customer",
+            "entityId": "cmp063m3z0004fcut6mla4ht3",
+            "createdAt": "2026-05-10T19:30:14.841Z"
+          },
+          {
+            "id": "cmp0650pr00019suth35ry3z0",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T19:31:20.415Z"
+          },
+          {
+            "id": "cmp06aw6l0001mcutwbskij8h",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T19:35:54.477Z"
+          },
+          {
+            "id": "cmp06awuv0003mcutuebcmzwp",
+            "action": "LOGIN",
+            "entity": "User",
+            "entityId": "cmp036jan0003iwut2d6psa3b",
+            "createdAt": "2026-05-10T19:35:55.351Z"
+          },
+          {
+            "id": "cmp06ax7r0005mcute8rzxybk",
+            "action": "CREATED",
+            "entity": "Customer",
+            "entityId": "cmp06ax7h0004mcuttttq55of",
+            "createdAt": "2026-05-10T19:35:55.815Z"
+          }
+        ]
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "43-compliance-consent",
+    "method": "GET",
+    "path": "/system/compliance/me/consent",
+    "status": 200,
+    "ms": 4,
+    "response": {
+      "success": true,
+      "data": {
+        "userId": "cmp036jan0003iwut2d6psa3b",
+        "consents": {
+          "marketing": false,
+          "analytics": true,
+          "thirdParty": false
+        },
+        "lastUpdated": "2026-05-10T19:35:56.635Z"
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "FAIL",
+    "label": "44-contact-create",
+    "method": "POST",
+    "path": "/internal/contact/org/acme-business/contacts",
+    "status": 400,
+    "ms": 15,
+    "response": {
+      "success": false,
+      "data": null,
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "Invalid request body",
+        "details": {
+          "message": [
+            "Message must be at least 10 characters"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "45-contact-list",
+    "method": "GET",
+    "path": "/internal/contact/org/acme-business/contacts",
+    "status": 200,
+    "ms": 13,
+    "response": {
+      "success": true,
+      "data": {
+        "data": {
+          "data": [],
+          "meta": {
+            "total": 0,
+            "page": 1,
+            "limit": 20,
+            "totalPages": 0
+          }
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "46-health",
+    "method": "GET",
+    "path": "http://localhost:3000/health",
+    "status": 200,
+    "ms": 256,
+    "response": {
+      "status": "ok",
+      "database": "connected",
+      "redis": "connected",
+      "timestamp": "2026-05-10T19:35:56.670Z"
+    }
+  },
+  {
+    "ok": "FAIL",
+    "label": "47-metrics",
+    "method": "GET",
+    "path": "http://localhost:3000/metrics",
+    "status": 500,
+    "ms": 16,
+    "response": {
+      "success": false,
+      "data": null,
+      "error": {
+        "code": "INTERNAL_ERROR",
+        "message": "Internal Server Error"
+      }
+    }
+  },
+  {
+    "ok": "PASS",
+    "label": "48-version",
+    "method": "GET",
+    "path": "http://localhost:3000/version",
+    "status": 200,
+    "ms": 3,
+    "response": {
+      "success": true,
+      "version": "0.0.0",
+      "commitSha": "unknown",
+      "buildTime": "2026-05-10T19:34:33.539Z",
+      "nodeVersion": "v24.14.0",
+      "environment": "development",
+      "uptimeSeconds": 83,
+      "timestamp": "2026-05-10T19:35:56.943Z"
+    }
+  }
+]
